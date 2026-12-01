@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEC 青年科创研究资料库</title>
+<style>
+:root{--bg:#F4F7F8;--panel:#fff;--line:#DDE6E8;--text:#12313F;--text2:#4A6B78;--text3:#89A3AD;--teal:#0D3545;--teal2:#2E6E7A;--accent:#2E6E7A;--warn:#9A6114;--warn-bg:#FBF3E2;--radius:10px;--shadow:0 1px 2px rgba(13,53,69,.05),0 6px 18px rgba(13,53,69,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+header.hero{box-shadow:inset 0 -90px 120px -70px rgba(6,26,34,.55);background:linear-gradient(135deg,#0D3545,#17505F);color:#fff;padding:26px 0 22px}
+header.hero .eyebrow{font-size:11px;letter-spacing:.22em;color:#9FC3CC;text-transform:uppercase}
+header.hero h1{margin:6px 0 6px;font-size:26px;letter-spacing:.5px}
+header.hero p{margin:0;color:#C6DDE2;font-size:13.5px;max-width:900px}
+.stats{display:flex;gap:26px;margin-top:16px;flex-wrap:wrap}.stats span{font-size:12px;color:#9FC3CC}.stats b{display:block;font-size:23px;color:#fff;line-height:1.1}
+nav.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.tabs .wrap{display:flex;gap:6px;align-items:center;height:52px}
+nav.tabs button{border:1px solid transparent;background:none;font:inherit;color:var(--text2);padding:7px 16px;border-radius:8px;cursor:pointer}
+nav.tabs button.on{background:var(--teal);color:#fff}
+main{padding:18px 0 60px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search],select{font:inherit;padding:8px 11px;border:1px solid #C6D5DA;border-radius:8px;background:#fff;color:var(--text)}
+input[type=search]{flex:1;min-width:220px}
+.chip{border:1px solid #C6D5DA;background:#fff;border-radius:999px;padding:4px 12px;font-size:12.5px;cursor:pointer;color:var(--text2)}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.muted{color:var(--text3);font-size:12.5px}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer;display:grid;grid-template-columns:64px 1fr 120px 84px;gap:10px;align-items:center}
+.row:hover{border-color:#9EC3C9;box-shadow:0 2px 10px rgba(13,53,69,.06)}
+.row .y{font-variant-numeric:tabular-nums;color:var(--text2);font-size:12.5px}
+.row .t{font-weight:600;font-size:13.5px}
+.row .s{color:var(--text2);font-size:12.5px;text-align:right}
+.row .g{text-align:right;font-size:12px;color:var(--text3)}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;border:1px solid transparent}
+.b-core{background:#E6F2F4;color:#1F6B75;border-color:#C8E2E6}.b-ext{background:#F1F4F6;color:#5B7178;border-color:#E0E7EA}
+.b-A{background:#E8F3EA;color:#2F6B3A;border-color:#CFE5D3}.b-B{background:#EBF1F8;color:#31597F;border-color:#D4E1EF}.b-C{background:#F6F1E6;color:#836127;border-color:#EBDCC1}
+.b-strict{background:#FDF3DC;color:#8A5A00;border-color:#F0DFB4}
+.pg{display:flex;gap:6px;justify-content:center;margin:14px 0;align-items:center}
+.pg button{border:1px solid #C6D5DA;background:#fff;border-radius:7px;padding:5px 10px;cursor:pointer;font:inherit;font-size:12.5px;color:var(--text2)}.pg button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.pg button:disabled{opacity:.4;cursor:default}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(720px,94vw);background:#fff;box-shadow:-8px 0 40px rgba(13,53,69,.18);transform:translateX(105%);transition:transform .22s ease;z-index:50;display:flex;flex-direction:column}
+#drawer.on{transform:none}
+#drawer .dh{display:flex;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line);align-items:flex-start;background:#F8FBFC}
+#drawer .dh h2{margin:0;font-size:17px;line-height:1.4;flex:1}
+#drawer .dh button{border:none;background:none;font-size:22px;cursor:pointer;color:var(--text3);padding:0 4px}
+#drawer .db{padding:16px 18px 30px;overflow:auto;flex:1}
+#drawer h3{font-size:13px;color:var(--text2);margin:16px 0 6px;letter-spacing:.04em;border-bottom:1px dashed var(--line);padding-bottom:4px}
+#drawer dl{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;margin:0;font-size:13px}#drawer dt{color:var(--text3)}#drawer dd{margin:0}
+.rep{display:grid;grid-template-columns:52px 1fr 110px;gap:8px;padding:8px 0;border-bottom:1px solid #EFF3F4;font-size:12.5px}
+.rep .rid{font-weight:700;color:var(--teal2)}.rep .meta{color:var(--text3);font-size:11.5px}
+.btn{border:1px solid var(--teal2);background:var(--teal2);color:#fff;border-radius:7px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+.btn.ghost{background:#fff;color:var(--teal2)}
+.note{background:var(--warn-bg);border:1px solid #EBD9B4;color:#6B4E17;border-radius:8px;padding:10px 12px;font-size:12.5px}
+footer{border-top:1px solid var(--line);background:#fff;color:var(--text3);font-size:12px;padding:14px 0}
+@media(max-width:760px){.row{grid-template-columns:1fr 90px}.row .s,.row .g{display:none}#drawer{width:100%}}
+
+/* --- 紧凑模式 --- */
+body.compact .list{gap:5px}
+body.compact .row{padding:5px 10px}
+body.compact .row .t{font-size:12.5px}
+body.compact .row .y,body.compact .row .s,body.compact .row .g{font-size:11.5px}
+body.compact .viz-card{padding:10px 12px}
+/* --- 无障碍 --- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid #2E6E7A;outline-offset:2px}
+#drawer[aria-modal="true"]{outline:none}
+/* --- 移动端 --- */
+@media(max-width:760px){
+  header.hero{padding:18px 0 16px}header.hero h1{font-size:20px}
+  .stats{gap:14px}.stats b{font-size:18px}
+  nav.tabs .wrap{overflow-x:auto;white-space:nowrap;gap:2px;height:auto;padding:6px 12px}
+  nav.tabs button{padding:6px 10px;font-size:12.5px}
+  .toolbar{gap:6px}.toolbar input[type=search]{min-width:100%;order:-1}
+  .row{grid-template-columns:1fr auto;padding:9px 10px}
+  .row .s{display:none}
+  #drawer{width:100%;box-shadow:none}
+  #drawer .db{padding:14px 14px 40px}
+}
+/* --- 打印 --- */
+@media print{
+  header.hero,nav.tabs,.toolbar,.pg,#drawer,footer .viz-dl,button{display:none!important}
+  body{background:#fff}
+  .card,.row,.viz-card{box-shadow:none;border-color:#ccc;break-inside:avoid}
+  .list{display:block}
+  .row{grid-template-columns:70px 1fr 150px 80px;page-break-inside:avoid;border-bottom:1px solid #ddd;border-radius:0}
+  .viz-card{page-break-inside:avoid}
+  .wrap{max-width:none;padding:0 8mm}
+  a{color:#000;text-decoration:none}
+}
+
+/* --- 移动端修正（覆盖内联列宽） --- */
+html,body{max-width:100%;overflow-x:hidden}
+@media(max-width:760px){
+  .toolbar input[type=search],.toolbar select,.toolbar button{flex:1 1 100%;min-width:0;width:100%}
+  .row{grid-template-columns:64px minmax(0,1fr)!important;gap:8px;align-items:start}
+  .row .y{display:block;font-size:11px}
+  .row .s,.row .g{display:none}
+  .row .t{font-size:13px;word-break:break-word}
+  #drawer{width:100vw}
+  #drawer .dh{position:sticky;top:0;z-index:2}
+  #drawer .db{overflow-wrap:anywhere}
+  .rep{grid-template-columns:40px minmax(0,1fr) 84px!important;gap:6px}
+  .rep .meta{font-size:11px}
+  .viz-kpis{grid-template-columns:repeat(2,1fr)!important}
+  .viz-grid{grid-template-columns:1fr!important}
+}
+
+/* --- 抽屉栅格与换行硬化 --- */
+#drawer{max-width:100vw}
+#drawer .dh{min-width:0}
+#drawer .dh h2{min-width:0;flex:1 1 auto;overflow-wrap:anywhere;word-break:break-word}
+#drawer .db{min-width:0;width:100%}
+#drawer dl{grid-template-columns:84px minmax(0,1fr)}
+#drawer dd{min-width:0;overflow-wrap:anywhere;word-break:break-word}
+#drawer .rep{grid-template-columns:40px minmax(0,1fr) 88px}
+#drawer .rep>div{min-width:0}
+#drawer .rep div div{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:760px){
+  #drawer .dh{flex-wrap:nowrap;align-items:center}
+  #dclose{flex:0 0 auto;font-size:24px;line-height:1}
+  #drawer .db{padding:12px 12px 36px}
+}
+
+/* --- 抽屉宽度硬化（避免 100vw 在窄屏溢出） --- */
+#drawer{width:min(720px,100%)!important;max-width:100%!important;right:0;left:auto;overflow:hidden}
+#drawer .db{overflow-x:hidden;overflow-y:auto}
+#drawer .dh{overflow:hidden}
+@media(max-width:760px){
+  #drawer{width:100%!important}
+  #drawer .dh h2{font-size:16px}
+  #drawer .rep{grid-template-columns:36px minmax(0,1fr)!important}
+  #drawer .rep>div:last-child{display:flex;flex-direction:column;align-items:flex-end;gap:4px;padding-top:2px}
+  #drawer .rep{display:grid;grid-template-columns:36px minmax(0,1fr);grid-auto-flow:row}
+}
+
+/* --- 移动端抽屉：贴边铺满 + 按钮整行 --- */
+@media(max-width:760px){
+  #drawer{inset:0!important;left:0!important;right:0!important;top:0!important;width:auto!important;max-width:none!important;height:100%!important;box-shadow:none!important}
+  #drawer .db{width:auto!important;max-width:100%!important}
+  #drawer .rep{grid-template-columns:36px minmax(0,1fr)!important;row-gap:4px}
+  #drawer .rep>div:last-child{grid-column:1 / -1!important;display:flex!important;flex-direction:row!important;justify-content:flex-end!important;align-items:center!important;gap:8px!important;padding-top:0!important}
+  #drawer .rep>div:last-child .btn{padding:3px 10px}
+}
+
+/* --- 移动端抽屉：改用块级流式布局，彻底避免网格溢出 --- */
+@media(max-width:760px){
+  #drawer{inset:0!important;width:auto!important;max-width:none!important;height:100%!important;box-shadow:none!important;display:flex!important;flex-direction:column}
+  #drawer .dh{padding:12px;gap:8px;align-items:center;flex:0 0 auto}
+  #drawer .dh h2{flex:1 1 auto;min-width:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #drawer .db{flex:1 1 auto;padding:12px;overflow-x:hidden;overflow-y:auto;width:auto;max-width:100%}
+  #drawer .db dl{display:block;margin:0}
+  #drawer .db dt{font-size:11px;color:#8491A6;margin-top:8px}
+  #drawer .db dd{margin:1px 0 0;font-size:13px}
+  #drawer .rep{display:block;padding:9px 0;border-bottom:1px solid #EFF3F4}
+  #drawer .rep .rid{float:left;width:42px;font-size:12px}
+  #drawer .rep>div{overflow-wrap:anywhere}
+  #drawer .rep>div:last-child{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+  #drawer h3{margin:14px 0 4px}
+}
+
+/* --- 移动端详情：页内视图，避开固定定位溢出 --- */
+@media(max-width:760px){
+  body.detail-open main,body.detail-open header.hero,body.detail-open nav.tabs,body.detail-open footer{display:none!important}
+  body.detail-open #drawer{position:static!important;transform:none!important;width:100%!important;max-width:none!important;height:auto!important;box-shadow:none!important;border-top:1px solid var(--line)}
+  body.detail-open #drawer .db{overflow:visible!important;height:auto!important}
+  #drawer .db dl{display:block}
+  #drawer .db dt{margin-top:8px;font-size:11px;color:#8491A6}
+  #drawer .db dd{margin:0;font-size:13px}
+  #drawer .rep{display:block;padding:9px 0;border-bottom:1px solid #EFF3F4}
+  #drawer .rep>div:last-child{display:flex;gap:8px;justify-content:flex-end;margin-top:4px}
+}
+
+/* --- 细节打磨 --- */
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:12px 0}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px}
+.foot-links a{white-space:nowrap}
+.row .t{line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row{min-height:44px}
+.toolbar{min-height:40px;align-items:center}
+#compactBtn{margin-left:auto;align-self:center;background:#fff}
+nav.tabs .wrap{justify-content:flex-start}
+#loading{padding:60px 0;text-align:center;color:#8491A6}
+.viz-lg{row-gap:6px}
+#drawer .dh h2{line-height:1.35}
+@media(max-width:760px){
+  footer .wrap{flex-direction:column;align-items:flex-start}
+  .foot-links{gap:8px 14px}
+}
+
+/* --- 导航右侧紧凑按钮 --- */
+#compactBtn{margin-left:auto;border:1px solid #D6E2E5;background:#fff;color:#51617A;border-radius:7px;padding:5px 12px;font-size:12.5px;line-height:1.2}
+#compactBtn.on{background:#EAF3F4;border-color:#9EC3C9;color:#1F6B75}
+#compactBtn:after{content:" · C";font-size:10.5px;color:#9AA9B4}
+#compactBtn.on:after{color:#6E9AA3}
+
+/* --- 桌面端精细化 --- */
+.wrap{max-width:1320px}
+.row{padding:10px 14px;min-height:46px;gap:12px}
+.row .y,.row .s,.row .g{font-variant-numeric:tabular-nums}
+.thead{display:grid;gap:12px;padding:8px 14px;font-size:11.5px;letter-spacing:.02em;color:#8491A6;background:#FAFCFC;border:1px solid var(--line);border-bottom:none;border-radius:9px 9px 0 0;position:sticky;top:52px;z-index:6}
+.thead[data-tab="corpus"]{grid-template-columns:86px 1fr 190px 76px}
+.thead[data-tab="cases"]{grid-template-columns:64px 1fr 120px 84px}
+.thead[data-tab="projects"]{grid-template-columns:56px 1fr 160px 92px}
+.thead button{background:none;border:none;font:inherit;color:inherit;cursor:pointer;padding:0;text-align:left;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.thead button:hover{color:#12313F}
+.thead button.on{color:#1F6B75;font-weight:600}
+.thead button[data-k="tier"],.thead button[data-k="type"]{justify-content:flex-end}
+.list{margin-top:0}
+.list .row:first-child{border-top-left-radius:0;border-top-right-radius:0}
+.empty{padding:44px 0;text-align:center;color:#8491A6;font-size:13px;background:#fff;border:1px solid var(--line);border-radius:0 0 9px 9px}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,16px);background:#0D3545;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(13,53,69,.25);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){.thead{display:none}}
+
+/* --- 桌面端：列表与表头连成一张表 --- */
+@media(min-width:761px){
+  .list{gap:0;border:1px solid var(--line);border-top:none;border-radius:0 0 10px 10px;overflow:hidden;background:#fff}
+  .list .row{border:none;border-radius:0;box-shadow:none;border-bottom:1px solid #EDF2F3}
+  .list .row:last-child{border-bottom:none}
+  .list .row:hover{background:#F7FAFB;box-shadow:none}
+  .list .empty{border:none}
+}
+
+/* 表头与右对齐列保持一致 */
+.thead button[data-k="top"],.thead button[data-k="tier"],.thead button[data-k="theme"],.thead button[data-k="type"],.thead button[data-k="cat"],.thead button[data-k="status"]{justify-content:flex-end}
+.toolbar select{min-width:132px}
+
+.tier-核心{color:#1F6B75;font-weight:600}.tier-边缘{color:#6B7C85}.tier-排除{color:#A6B4BC}
+#toast.on{transition-delay:0s}
+
+/* --- 首页 APEC 视觉元素 --- */
+header.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B2F3C 0%,#0D3545 45%,#17505F 100%)}
+header.hero .wrap{position:relative;z-index:2}
+.hero-art{position:absolute;right:-30px;top:-40px;width:min(640px,54vw);opacity:.85;pointer-events:none}
+.hero-art svg{width:100%;height:auto;display:block}
+.econ-strip{margin-top:16px;padding-top:11px;border-top:1px solid rgba(255,255,255,.14);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+.econ-label{font-size:10.5px;letter-spacing:.18em;color:#8FBAC4;text-transform:uppercase;white-space:nowrap}
+.econ-list{font-size:11.5px;color:#AFD0D7;letter-spacing:.06em;line-height:1.6}
+@media(max-width:900px){.hero-art{display:none}.econ-strip{gap:6px}.econ-list{font-size:10.5px}}
+@media print{.hero-art,.econ-strip{display:none}}
+
+/* --- 首页居中构图 --- */
+header.hero{padding:58px 0 46px}
+header.hero .wrap{text-align:center}
+header.hero h1{font-size:30px;letter-spacing:.5px;margin:8px 0 8px}
+header.hero .eyebrow{letter-spacing:.26em}
+header.hero p{margin:0 auto;max-width:880px}
+.hero-art{position:absolute!important;inset:0;right:auto!important;top:auto!important;left:0;width:100%!important;height:100%!important;opacity:.9}
+.hero-art svg{width:100%;height:100%;display:block}
+header.hero .stats{justify-content:center;gap:34px;margin-top:18px}
+header.hero .stats span{text-align:center}
+.econ-strip{justify-content:center;max-width:960px;margin:18px auto 0}
+.econ-list{text-align:center}
+@media(max-width:900px){header.hero h1{font-size:23px}header.hero .stats{gap:16px}}
+
+/* --- 居中标题排版微调 --- */
+header.hero h1,header.hero p{text-wrap:balance}
+header.hero p{max-width:820px;color:#C6DDE2}
+header.hero .stats{margin-top:20px}
+header.hero .econ-strip{border-top:0}
+@media(max-width:900px){header.hero{padding:24px 0 20px}header.hero p{max-width:100%}}
+
+/* --- 首页背景层次 --- */
+header.hero{box-shadow:inset 0 -90px 120px -70px rgba(6,26,34,.55);background:
+  radial-gradient(900px 420px at 18% -10%, rgba(46,139,155,.38), transparent 60%),
+  radial-gradient(760px 400px at 88% 120%, rgba(23,110,134,.42), transparent 62%),
+  linear-gradient(135deg,#0A2A36 0%,#0D3545 46%,#164E5D 100%)}
+header.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+  background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(ellipse 62% 78% at 50% 38%, #000 0%, transparent 100%);
+  mask-image:radial-gradient(ellipse 62% 78% at 50% 38%, #000 0%, transparent 100%)}
+header.hero:after{content:"";position:absolute;left:-10%;top:-60%;width:70%;height:180%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(126,210,222,.14), transparent 70%);
+  filter:blur(10px);animation:heroDrift 22s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(16%,6%,0) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){header.hero:after{animation:none}}
+header.hero .wrap{z-index:2}
+
+/* --- 首页背景：柔光带，无硬边色块 --- */
+header.hero{
+  border-radius:0 0 30px 30px;
+  background:linear-gradient(150deg,#0C2F3C 0%,#0D3545 44%,#103D4B 76%,#134453 100%);
+  box-shadow:0 30px 70px -40px rgba(8,34,44,.55);
+  overflow:hidden
+}
+header.hero:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.4px);
+  background-size:26px 26px;
+  -webkit-mask-image:radial-gradient(ellipse 70% 90% at 50% 40%, #000 0%, transparent 100%);
+  mask-image:radial-gradient(ellipse 70% 90% at 50% 40%, #000 0%, transparent 100%)}
+header.hero:after{content:"";position:absolute;left:-15%;top:-70%;width:80%;height:200%;z-index:1;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(150,220,230,.14), transparent 70%);
+  filter:blur(48px);animation:heroDrift 26s ease-in-out infinite alternate}
+@keyframes heroDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(18%,5%,0) scale(1.08)}}
+@media(prefers-reduced-motion:reduce){header.hero:after{animation:none}}
+header.hero .wrap{z-index:2}
+@media(max-width:900px){header.hero{border-radius:0 0 20px 20px}}
+
+/* --- 太平洋地图动效 --- */
+.hero-art .fl{stroke-dasharray:5 9;animation:flow 9s linear infinite}
+@keyframes flow{from{stroke-dashoffset:0}to{stroke-dashoffset:-84}}
+@media(prefers-reduced-motion:reduce){.hero-art .fl{animation:none}}
+
+.hero-art circle{animation:nodePulse 4.5s ease-in-out infinite}
+.hero-art circle:nth-of-type(3n){animation-delay:1.4s}
+.hero-art circle:nth-of-type(3n+1){animation-delay:2.8s}
+@keyframes nodePulse{0%,100%{opacity:.45}50%{opacity:.95}}
+@media(prefers-reduced-motion:reduce){.hero-art circle{animation:none}}
+
+/* --- 动线：鼠标邻近发光 --- */
+.hero-art .fl{transition:stroke-opacity .22s ease,stroke-width .22s ease,filter .22s ease;stroke-opacity:.34}
+.hero-art .fl.hot{stroke-opacity:.9;stroke-width:1.5;filter:drop-shadow(0 0 4px rgba(127,216,230,.65))}
+.hero-art circle.n{transition:opacity .2s ease,filter .2s ease,r .2s ease}
+.hero-art circle.n.hot{filter:drop-shadow(0 0 6px rgba(169,232,241,.95))}
+
+/* --- 动线发光层 & 跟随光斑 --- */
+@media(prefers-reduced-motion:reduce){}
+
+/* --- 经济体点击 --- */
+.hero-art .econ{cursor:pointer}
+.hero-art .econ .hit{pointer-events:all}
+.hero-art .econ .n{transition:r .2s ease,opacity .2s ease,filter .2s ease}
+.hero-art .econ:hover .n{r:4.4;filter:drop-shadow(0 0 6px rgba(169,232,241,.9))}
+.hero-art.lock .fl{opacity:.16;transition:opacity .25s ease}
+.hero-art.lock .fl.lit{opacity:1;filter:drop-shadow(0 0 5px rgba(127,216,230,.9))}
+.hero-art.lock .econ{opacity:.32;transition:opacity .25s ease}
+.hero-art.lock .econ.sel{opacity:1}
+.hero-art .econ.sel .n{r:4.6;filter:drop-shadow(0 0 8px rgba(169,232,241,.95))}
+.econ-card{position:absolute;display:none;z-index:6;left:20px;top:14px;min-width:196px;max-width:236px;opacity:0;transition:opacity .16s ease;
+  background:rgba(8,34,44,.94);border:1px solid rgba(127,216,230,.35);border-radius:10px;padding:10px 12px;
+  color:#E6F6F8;font-size:12px;box-shadow:0 14px 34px rgba(0,0,0,.38);backdrop-filter:blur(6px)}
+.econ-card.on{display:block;opacity:1}
+.econ-card b{font-size:13px}
+.econ-card .code{font-size:10.5px;color:#8FBAC4;font-weight:400}
+.econ-card .cnt{margin-top:3px;color:#BFE3E9}.econ-card .note{display:block;font-size:10px;line-height:1.45;color:#7FA6AE;margin-top:4px}
+.econ-card .cnt b{font-size:15px;color:#fff}
+.econ-card .th{margin-top:4px;font-size:11px;color:#9FD3DA;line-height:1.45}
+.econ-card button{margin-top:8px;width:100%;border:1px solid rgba(127,216,230,.5);background:rgba(127,216,230,.12);color:#DFF3F6;border-radius:6px;padding:4px 8px;font:inherit;font-size:11.5px;cursor:pointer}
+.econ-card button:hover{background:rgba(127,216,230,.22)}
+@media(max-width:900px){.econ-card{display:none!important}}
+
+/* --- 案例内嵌报道正文 --- */
+.ra-tools{display:flex;align-items:center;gap:8px;margin:18px 0 6px;border-bottom:1px dashed var(--line);padding-bottom:6px;flex-wrap:wrap}
+.ra-tools span{font-size:12.5px;color:var(--text2)}
+.ra-tools button{margin-left:0}.ra-tools button:first-of-type{margin-left:auto}
+.rap{border-bottom:1px solid #EFF3F4}
+.rah{display:grid;grid-template-columns:52px minmax(0,1fr) 16px;gap:8px;padding:10px 2px;cursor:pointer;align-items:start;border-radius:6px}
+.rah:hover{background:#F7FAFB}
+.rap .rid{font-weight:700;color:var(--teal2);font-size:12.5px}
+.rap .rat{font-size:13px;font-weight:600;line-height:1.45}
+.rap .rameta{font-size:11.5px;color:var(--text3);margin-top:2px}
+.rap .chev{color:#9AA9B4;font-size:11px;transition:transform .2s;margin-top:3px}
+.rap.open .chev{transform:rotate(180deg)}
+.rabody{padding:0 0 12px 60px}
+.ratext{font-size:12.5px;line-height:1.9;color:#2B4653;white-space:pre-wrap;max-height:420px;overflow:auto;background:#F7FAFB;border-left:3px solid #CBE3E8;padding:10px 12px;border-radius:0 8px 8px 0}
+.ratext.empty{color:#8491A6;font-style:normal;background:#FAFCFC;border-left-color:#E4EBED}
+.rafoot{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:8px;font-size:11px;color:#8491A6;flex-wrap:wrap}
+.rafoot .btn{font-size:11.5px;padding:3px 10px}
+@media(max-width:760px){.rabody{padding-left:0}.ratext{max-height:340px}.rah{grid-template-columns:44px minmax(0,1fr) 14px}}
+
+.ridx{display:grid;grid-template-columns:76px minmax(0,1fr);gap:4px 10px;font-size:12px;color:#2B4653;background:#F7FAFB;border-left:3px solid #CBE3E8;padding:10px 12px;border-radius:0 8px 8px 0}
+.ridx>div:nth-child(odd){color:#8491A6;font-size:11px}
+.rifoot{margin-top:8px;font-size:11px;color:#8A6A34;background:#FBF3E2;border:1px solid #EBD9B4;border-radius:6px;padding:6px 10px}
+
+.hero-scrim{position:absolute;left:50%;top:40%;width:min(920px,86vw);height:340px;transform:translate(-50%,-50%);pointer-events:none;z-index:1;
+  background:radial-gradient(closest-side, rgba(9,36,46,.55), rgba(9,36,46,.28) 55%, transparent 78%)}
+
+/* 最终覆盖：清掉网格与光斑层，只留单一渐变 */
+header.hero:before,header.hero:after{display:none!important}
+header.hero{background:linear-gradient(152deg,#0C2F3C 0%,#0D3545 46%,#103D4B 78%,#134453 100%)!important}
+
+/* 纯色主背景，杜绝色块 */
+header.hero{background:#0D3545!important;background-image:none!important}
+header.hero:before,header.hero:after{display:none!important}
+
+/* 去掉标题上方空白带：压缩 hero 上下留白，让地图顶到边 */
+header.hero{padding:40px 0 34px!important;min-height:clamp(260px,20vw,460px);display:flex;flex-direction:column;justify-content:center}
+header.hero h1{margin:4px 0 6px!important}
+header.hero .stats{margin-top:14px!important}
+header.hero .econ-strip{margin-top:12px!important;padding-top:8px!important}
+@media(max-width:900px){header.hero{padding:16px 0 18px!important}}
+
+header.hero .econ-strip{border-top:0!important}
+
+.hero-art .fl{filter:drop-shadow(0 0 3px rgba(127,216,230,.35))}
+.hero-art .fl.hot{filter:drop-shadow(0 0 6px rgba(127,216,230,.85))!important}
+
+/* 柔光加强 */
+.hero-art .fl{filter:drop-shadow(0 0 4px rgba(127,216,230,.6))!important}
+.hero-art .fl.hot{filter:drop-shadow(0 0 9px rgba(127,216,230,1))!important}
+
+.hero-art .fl{filter:drop-shadow(0 0 5px rgba(127,216,230,.7))!important}
+
+.hero-art .fl{filter:drop-shadow(0 0 6px rgba(127,216,230,.85))!important}
+.hero-art .fl.hot{filter:drop-shadow(0 0 10px rgba(127,216,230,1))!important}
+
+/* 动线柔光：再亮一档 */
+.hero-art .fl{stroke:#A9E4F0!important;stroke-opacity:.62!important;stroke-width:1.2!important;filter:drop-shadow(0 0 9px rgba(127,216,230,1)) drop-shadow(0 0 2px rgba(190,240,250,.9))!important}
+.hero-art .fl.hot{stroke-opacity:1!important;stroke-width:1.8!important;filter:drop-shadow(0 0 14px rgba(127,216,230,1))!important}
+
+/* 动线：常态低调，悬停才发光 */
+.hero-art .fl{stroke:#8FDCEA!important;stroke-opacity:.22!important;stroke-width:.9!important;filter:none!important}
+.hero-art .fl.hot{stroke:#D6F6FD!important;stroke-opacity:1!important;stroke-width:2!important;filter:drop-shadow(0 0 10px rgba(127,216,230,1)) drop-shadow(0 0 3px rgba(220,250,255,.95))!important}
+
+.hero-art .fl.hot{stroke:#EAFDFF!important;stroke-opacity:1!important;stroke-width:2.4!important;filter:drop-shadow(0 0 13px rgba(127,216,230,1)) drop-shadow(0 0 4px rgba(255,255,255,.9))!important}
+
+/* 常态：看得见但不发光 */
+.hero-art .fl{stroke:#9FE2EF!important;stroke-opacity:.42!important;stroke-width:1!important;filter:drop-shadow(0 0 2px rgba(127,216,230,.3))!important}
+</style></head><body>
+<header class="hero"><div class="hero-art" aria-hidden="true"><svg viewBox="55 -8 1330 316" preserveAspectRatio="xMidYMid meet">
+<defs><clipPath id="landClip"><rect x="32" y="12" width="1376" height="276"/></clipPath><pattern id="fineDots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#9FD3DA" fill-opacity=".22"/></pattern><filter id="softCoast"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".04"/></feComponentTransfer></filter>
+<pattern id="seaDots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".7" fill="#9FD3DA" fill-opacity=".26"/></pattern>
+<radialGradient id="seaMask" cx="50%" cy="42%" r="62%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="seaFade"></mask>
+<radialGradient id="ocean" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#5FC3D2" stop-opacity=".08"/><stop offset="1" stop-color="#5FC3D2" stop-opacity="0"/></radialGradient></defs>
+<g transform="translate(-12,0) scale(1.05,1)">
+
+
+
+
+
+
+
+
+
+
+<path class="fl" data-a="RUS" data-b="CHN" d="M272.5 52.7 Q221.6 28.7 170.6 60.3" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="CHN" data-b="KOR" d="M170.6 60.3 Q205.5 36.3 240.3 65.7" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="KOR" data-b="JPN" d="M240.3 65.7 Q282.0 41.7 323.7 70.2" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="JPN" data-b="USA" d="M323.7 70.2 Q646.7 18.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="USA" data-b="CAN" d="M969.7 42.1 Q966.4 14.1 963.1 38.1" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="CAN" data-b="MEX" d="M963.1 38.1 Q1041.7 14.1 1120.2 108.8" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="MEX" data-b="PER" d="M1120.2 108.8 Q1192.8 84.8 1265.4 183.1" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="PER" data-b="CHL" d="M1265.4 183.1 Q1286.5 159.1 1307.5 233.8" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="CHN" data-b="TPE" d="M170.6 60.3 Q187.4 36.3 204.1 95.6" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="TPE" data-b="PHL" d="M204.1 95.6 Q202.5 71.6 200.9 120.2" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="PHL" data-b="IDN" d="M200.9 120.2 Q154.2 96.2 107.5 169.4" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="IDN" data-b="AUS" d="M107.5 169.4 Q246.5 145.4 385.5 238.3" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="AUS" data-b="NZL" d="M385.5 238.3 Q470.0 214.3 554.4 252.5" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="SGP" data-b="MYS" d="M87.8 151.7 Q80.9 123.4 74.0 147.4" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="THA" data-b="VNM" d="M66.1 122.1 Q83.6 81.0 101.0 105.0" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="CHN" data-b="VNM" d="M170.6 60.3 Q135.8 36.3 101.0 105.0" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/>
+<path class="fl" data-a="BRN" data-b="MYS" d="M160.8 143.1 Q117.4 123.1 74.0 147.4" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="PNG" data-b="AUS" d="M373.0 177.0 Q379.3 157.0 385.5 238.3" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="PNG" data-b="IDN" d="M373.0 177.0 Q240.3 149.4 107.5 169.4" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/><path class="fl" data-a="HKG" data-b="CHN" d="M156.2 102.0 Q163.4 40.3 170.6 60.3" fill="none" stroke="#8FDCEA" stroke-opacity=".20" stroke-width=".9"/>
+<rect x="0" y="0" width="1440" height="300" fill="url(#fineDots)" opacity=".45"/>
+<g class="land" clip-path="url(#landClip)" fill="none" stroke="#9FD3DA" stroke-opacity=".52" stroke-width="1.2" stroke-linejoin="round"><path d="M1234.9 2.2L1235.5 3.3L1245 3.9L1239.2 4.7L1225.3 3L1209.4 5.5L1207.2 4.1L1198.3 4.4L1204 3.2M1673.4 2.4L1648.8 4.5L1621.8 3.4L1628.3 2.3M1190 3L1180.6 3.2L1175.4 4.2L1174.9 5.7L1159.3 7.9L1152.1 10.6L1149.6 12.5L1149.2 15.2L1158.9 15.6L1164.9 19.6L1174.1 19.2L1212.8 23.9L1230.8 24.2L1229.7 26.3L1231.8 28.6L1236.5 31.3L1246.3 33.5L1251.3 32.8L1254.9 30.3L1251.5 26.6L1246.8 25.4L1257.4 24.2L1268.4 20.9L1267.9 19.4L1263.4 17.3L1255.5 15.6L1263.2 13.1L1258.2 7.2L1262.7 6.7L1286.2 6.9L1302.4 10L1314.1 10.2L1313.9 12.2L1316.1 15.2L1326.9 17L1336.4 15.7L1347 11.9L1368 19.9L1365.3 21.4L1394.7 25.5L1397.3 27.5L1405 28.7L1405.5 31.3L1376.9 35.8L1335.1 35.9L1321.2 38.6L1304.2 43.9L1309.8 43.5L1320.3 40.4L1343.9 38.2L1349.7 39.4L1343.5 41L1347.8 45.3L1356.3 46.5L1367.1 46.1L1373.7 43.5L1374.2 45.2L1378.4 46.1L1341.9 51.7L1336.9 51.5L1336.7 49.5L1348.1 47.5L1330.2 47.9L1331.4 48.7L1310.7 51.3L1306.9 52.9L1306 54.5L1311.7 56.2L1287 57.9L1298.6 57.9L1285.5 58.3L1283.5 58.9L1285.4 59.1L1284 60.8L1279.2 62.6L1275.1 61.3L1278.2 63.8L1272.4 66.7L1273.8 64.9L1270.5 64L1269.7 62.1L1268.4 63.1L1269.8 64.6L1265.7 64.2L1270 65L1270.3 67.2L1272.2 67.4L1273.8 70.6L1269.6 72.4L1251.9 75.5L1236.9 80.3L1235.9 82L1237.1 83.6L1245.3 91.1L1243.2 95.1L1238 95.1L1234.5 93.5L1227 88.7L1228.3 87.2L1226.5 85.9L1218.8 83.5L1212.1 84.6L1203.7 82.8L1185.4 83L1182.6 83.3L1185.1 85.4L1179 85.8L1154.7 84.4L1136.7 87.7L1131.6 89.9L1131.8 92.7L1133.1 93.5L1129.4 97.3L1128.3 101.6L1132.8 105.9L1138.7 109L1150.9 111.8L1166.6 110.5L1174.9 109.1L1178.2 105L1199.4 103.7L1200.9 104.2L1200.7 105.4L1195.6 108.2L1196.8 108.6L1194.2 111.5L1191.2 110.9L1192.4 111.3L1190.8 115.6L1187 117.1L1213 116.9L1223.3 118.6L1225 119.2L1224.8 120.9L1222.6 122.6L1222.9 125.3L1220.7 128.5L1231.2 133.4L1236.3 133.9L1248.5 132L1266.5 134.3L1274.1 132.4L1275.4 129.6L1279.2 128.5L1289 128.2L1299.9 125.3L1304 126.1L1302.5 127.4L1298.6 127.7L1300.8 128.8L1300.7 130L1297.8 131.4L1300.3 133.3L1303.1 133.1L1304.6 131.4L1302.6 130.6L1302.2 128.8L1310.4 127.8L1309.5 126.7L1311.8 125.9L1314.2 127.6L1318.8 127.7L1323.3 129.8L1336.2 129.5L1345 130.9L1348.8 129.5L1364.8 129.4L1359.2 130.1L1361.4 131.2L1371.7 132.5L1372.7 134.4L1383 135.8L1387.1 137.3L1387.3 138.6L1395.9 140.6L1416.8 141.1L1434.2 144.8L1439.5 150.2L1443 150.6L1443.2 152.3L1438.3 154.2L1440.3 154.9L1451.9 155.3L1452.2 157.7L1457.2 156.1L1476.3 158.4L1479.5 159.8L1478.5 161.1L1486.1 160.4L1508.7 161.5L1526.8 166.1L1537.5 166.9L1539.9 167.7L1543.2 172.1L1540.6 176L1517.3 185.6L1515.5 187.4L1515.9 191.8L1513.4 197L1511.3 198L1510.1 201.1L1503.5 204.2L1502.4 206.7L1497 207.7L1495.5 209.1L1478 210L1458.3 213.6L1452.7 216L1451.8 217.7L1452.9 219L1450.2 222.6L1417.8 236.1L1402 237.2L1387.5 235L1387 236.2L1395.4 238.2L1394.5 239.9L1398.6 240.9L1398.2 242.1L1391.9 245.1L1382.2 246.4L1361.8 246.6L1363.2 248L1361.8 249.8L1363 251L1359.1 251.8L1343.5 251.9L1344.4 254.3L1352.5 254.2L1354.4 255.5L1343.1 257.7L1340.6 261.3L1329.2 262.5L1327.3 264.3L1340.1 266.5L1337.8 268.6L1330.1 270L1325.8 272.8L1317.1 274.8L1319.2 277.3L1323.6 278.6L1305.9 279.9L1304.8 282.1L1302 282.2L1278.9 278.4L1276.9 276.9L1278.7 275.5L1275.4 274L1274.6 269.9L1277.4 267.7L1284.3 265.8L1274.3 265.1L1280.6 263L1282.8 259.1L1290.1 259.9L1293.6 255L1289.2 254.4L1287.1 257.4L1283 257L1287.3 249.3L1290.3 247.6L1287.9 242.7L1290.6 242.6L1302 231.5L1300.5 227.9L1302.4 226L1301.6 223L1305.5 220.1L1310.8 205.4L1310.3 201.5L1309 198.2L1301.8 195.8L1271.9 189.4L1269.2 187.4L1270.3 186.8L1247.3 171.8L1237.5 169.3L1239.6 168.2L1236.4 165.9L1247.2 161L1245.8 160L1243.3 161.1L1239.4 160.1L1240.7 159.4L1239.6 157.2L1241.9 156.9L1245.6 153.9L1245.1 152.9L1253.2 151.5L1252.3 150.7L1254.8 150.6L1254.5 149.4L1256 148.5L1259.3 148.4L1264.6 145.6L1262.2 145.1L1263.4 143.7L1261.9 141.5L1263.3 140.9L1262.3 138.9L1257.4 137L1256 135.7L1257.7 135L1248.6 133.6L1242.6 135.6L1245.7 136.9L1239.9 137.6L1238.8 136.2L1222.7 134.7L1221.3 134.2L1221.8 133.3L1213 130.9L1212.1 132.1L1208.5 131.2L1207.6 130.7L1208.5 129.3L1206.7 128.9L1208.2 128.5L1195.3 124.2L1197.6 124L1196.5 123.3L1171.9 121.8L1149.2 116.4L1136.9 117.7L1091.3 111.4L1078.2 107.5L1076.6 106.4L1078.8 106.1L1078.1 105.5L1079.7 104L1074.7 100.8L1053.4 94.2L1052.2 93.6L1053.2 92.2L1033.9 86.2L1027.9 81L1023.1 80L1017.2 79.5L1016.1 80.4L1017.9 83.3L1037.9 91.6L1044.3 97.2L1052.5 99.4L1048.4 100.7L1046.6 99.3L1034.2 96.2L1033.5 93.2L1015.4 89.1L1018.5 89.1L1021.2 87.1L1012.3 84.8L1000.6 76.5L992.6 74.2L978.8 72.8L954 59.3L955.4 57.4L955.2 55.3L953.1 53.5L955.6 51.3L957.2 47L956 43.8L952.1 40.7L962.4 41L965.9 43.3L967.5 42.6L964.2 38.8L934 34.4L930.3 32.3L931.3 30.9L922.9 29.9L921.7 28L904.2 23.4L902.4 21.3L893.9 19.4L890.3 17.2L873.6 17L852.3 13.8L804.7 10.6L797.4 11.1L798.7 12.8L774.4 14.7L773.5 13.3L776.5 11L783.4 10.3L781.6 9.7L759.3 14.3L764.1 15.4L757.9 17.1L730.3 22.2L688.6 26L735 18.5L736.1 16.7L739.4 15.3L726.2 16.5L717.7 14.9L707.1 15.9L706.5 14.5L707.7 13.6L703.5 12.8L694.9 13.2L684.9 11.5L684.8 10.2L679.8 9.2L690 5.3L714.9 3.8L710 2.3L687.4 2.2M1342.2 2.4L1346.5 4.7L1344.2 6.4L1319.4 3.9L1336.6 8.2L1304.7 5.8L1289.2 2.8L1260.8 2.7M580.1 2L577.5 3.1L584.4 5.7L585.2 6.7L583.5 7.3L571.3 6.8L547 8.8L525 13L515.6 11.4L498.5 13.2L495.5 12.4L480.4 13L470.4 16.9L470.6 17.8L478.1 18.4L477.2 21.8L471.1 21.9L468.3 23.9L471.1 24.9L459.6 26.1L457.3 28.8L447.5 29.4L445.5 31.8L436 34L427.1 23.7L430.3 20.4L435.8 19L436.2 17.9L446.4 17.3L481.3 10L486.5 6.7L478.6 6.9L474.6 8.8L457.9 11.4L452.6 8.5L435.6 9.3L419.1 13.3L424.6 14.8L399.7 15.6L400.2 13.9L390 13.5L381.9 14.7L340.2 15L293.7 25.2L304 25.5L313.7 27.5L317.9 26.3L325.1 26.5L334.6 29.1L334.8 31.1L329.6 33.5L329.1 36.3L326.1 40.1L314 45.1L292 52L283.2 53.4L275 52.3L259.8 55.5L257.8 56.3L258.1 58L243.8 60.6L242.8 61.9L249.2 63.4L256.5 67.7L256.5 70.4L254 71.7L236.9 73.3L236.2 72.1L237.4 70.3L234.5 67.8L239.4 67.4L234.9 65.4L225.3 64.5L228.6 63.2L229.3 61.1L222.3 60.2L201.2 62.7L204.7 61.6L203.3 60.7L208.5 59.1L205.1 57.8L187.9 61.8L181.4 61.9L178.1 63.1L181.5 64.7L186.9 65L187.1 66.1L192.3 66.8L199.7 65.1L209.8 66.1L210.8 67.3L201.5 68L188.7 72.1L195.8 73.4L206.8 79.7L206.7 81.5L202.6 82.1L208 84.1L205.4 87.9L201.7 88.1L185.5 96.6L167.3 100.8L133.7 104.1L131.5 106.6L127.8 106.7L126.1 105L127.7 104.1L118.9 103.3L101.5 108L100.1 109.6L121.2 118.6L124.2 123L123.3 127.1L96.8 134.4L94.4 132.9L96.2 131.3L85.8 129.6L79.8 125.9L68.3 124.8L69.3 123L63.5 123L63 125.6L57.3 131.2L57.7 132.9L62 132.9L65.9 137.1L78.4 140.2L85.1 143.2L85.9 148.1L90.8 150.9L86 151.8L72 148.2L64.1 142.2L64.9 140.4L63.4 139.4L53 134.9L51.9 136.3L50.7 135L53.4 131.2L52.7 129.5L54.7 127.7L52.5 126.3L53.1 123.7L50.4 122.5L47.1 116.6L44.2 114.7L32.4 117.5M2394.5 117.3L2390.4 116.8L2392.6 113.8L2391.3 111.6L2386.1 108.9L2386.9 108L2378.4 105.8L2372.2 100.9L2366.1 100.8L2366.7 101.7L2364.7 103.1L2356.5 102.5L2343 103.9L2343.4 105.6L2339.9 107L2330.4 108.6L2311.6 114.5L2311.5 115.5L2299.3 117.1L2297.3 118.9L2299 124L2296.2 126.2L2296.2 130.2L2292.8 130.3L2289.8 132.1L2291.8 132.9L2285.8 133.6L2281 135.9L2274.8 133.7L2269.2 128L2263.4 124.6L2260.6 120.1L2254.7 116.9L2250 109.3L2248.7 104.2L2234.5 105.3L2225.9 102.5L2229.1 101.6L2227.2 100.7L2214.6 98.1L2207.6 94.6L2175.6 95.4L2148.6 93.8L2145.8 90.9L2142.7 90.5L2131 92.1L2123 91.3L2110 88.8L2100.8 83.4L2093 83L2086.7 83.8L2089.6 87.2L2092.2 89.2L2101 91.6L2100.7 93.3L2105.3 96.1L2104.9 94.4L2106.7 93.2L2110.4 93.7L2109.1 96.4L2111.8 97.9L2126.3 97.6L2141.8 92.3L2142 95.7L2145 97.4L2157.4 99L2164.4 101.9L2155.8 106.4L2151.4 106.8L2150.6 109.9L2134.6 113L2134.7 114L2115.7 116L2114.2 117.8L2091.3 121.6L2061.7 124.9L2057.2 124.8L2051.4 118.7L2052.7 118.6L2051.7 115L2040.5 108.6L2028.6 104.3L2028.1 101.3L2024.4 98.7L2017.8 97.3L2014.1 94.1L2002.3 88.3L1999 88.3L2000.9 84.9L1994.3 89.3L1983.8 84.3L1995.5 92.9L2006 98.1L2004.7 98.5L2004.9 100.1L2013.7 102.7L2015.8 105L2014.4 105.4L2015.3 107.9L2017.7 110.7L2023.8 112.1L2029.5 117L2056.1 125.4L2055.9 126.4L2052.1 127L2064.6 130L2107.3 126.3L2106.9 129.5L2096.4 138.6L2085.2 144.7L2036 160.8L2031.7 165L2029 165.8L2026 168.7L2026.4 170.1L2030.6 170.9L2028.9 174.8L2037.4 180.2L2038.2 188.3L2039.4 189.5L2030.7 194.3L2017.3 196.4L2000 201.6L1999.5 203.2L2005.1 207L2003.9 210.4L2005.4 210.8L2004.4 211.8L1985.5 215.6L1987.7 216.8L1983.1 222.8L1956.9 232.3L1940.8 235.1L1919.8 234.9L1900.3 237.1L1891.3 234.9L1891.4 233.5L1889.2 231.9L1891.3 231.5L1891.2 229.7L1871.4 218.8L1866.1 211.2L1865.1 207.1L1848.9 197.5L1847.9 194.2L1848.8 192.1L1853.6 186.8L1861 183.2L1861.4 180.1L1856 176.4L1858.4 175L1849.7 166.7L1829.2 157.4L1833.8 152.3L1832.6 152L1835.8 147.5L1833.2 145.9L1827.3 143.4L1810.2 144.6L1799.9 139.9L1783.7 140.2L1758.5 143.6L1740.9 142.5L1722 144.5L1712.3 143.3L1689.8 137.5L1686.3 136.3L1684.4 133.7L1673.9 129L1662.3 125.9L1660.8 123.6L1661.6 122.6L1655.6 119.9L1663.2 116.5L1662.7 115.3L1665.3 111.9L1663.8 108.4L1664.5 107.2L1659.3 105L1659.9 102.9L1664.6 101.1L1664.1 100.3L1666.4 98.6L1672.3 96.7L1676.5 92.6L1688.5 88.4L1694.6 88.1L1708.6 83.9L1706.9 80.9L1710.3 77.7L1726 74L1732.5 70.1L1757.2 71.5L1781.1 68.1L1833.9 66.3L1838.5 66.6L1838.3 67.8L1844.4 67.4L1841.1 68.6L1841 69.7L1843.3 70.2L1842.5 72.3L1838.1 73.5L1839.4 74.8L1871.6 78.4L1874.7 80.5L1896.9 83.1L1903.2 81.4L1901.7 79.6L1903.7 78.4L1913 77L1961.4 81.7L1975 80.1L1981.5 81.5L1996.6 80.8L2008 72.7L2007.4 70.9L2009 70L2006.6 68.9L2009.1 68L1999.6 67.7L1995 69L1985.1 69.3L1979.7 68L1966.6 69.2L1953.1 68L1944.4 64.3L1947.6 62.5L1943.4 61.3L1950.7 59.1L1960.8 59L1963.6 57.2L1976.1 57.5L1991.7 55.3L2002.5 55.2L2023.4 57.8L2044.5 56.4L2045.5 55.4L2043.8 53.8L2012.4 47.7L2022.7 45.3L2019 44.4L2028.5 42.9L2001.2 45.2L2001.6 46.7L2011.5 47.1L2010.2 48L1994.1 49.7L1990.4 49.3L1991.9 48.2L1984.7 47.5L1992.2 46.2L1990.2 45.7L1973.5 44.5L1966.1 48.1L1960.9 48.4L1959.1 51.3L1953.3 54L1956.2 56.2L1961.9 57L1960.7 57.6L1952.9 57.7L1944.6 59.7L1942.7 58.1L1935.2 57.8L1927.3 58.4L1931.8 59.8L1928.5 60.2L1920.1 59.5L1924.9 62L1922.4 62.5L1929.3 64.3L1929.4 65.6L1923.3 65L1925.3 66.2L1921.1 66.4L1923.6 68.5L1913.8 67.5L1910.2 64.1L1899 59.5L1898.4 58.3L1899.8 56L1876.7 51.8L1871.1 50L1872.5 49.8L1869.4 48.1L1865.1 47.7L1863.1 48.7L1861.2 47.9L1863 46.8L1852.4 47.3L1852 49.2L1854.2 50.4L1870.9 55.4L1876.1 55.4L1877.7 55.9L1875.8 56.4L1892.9 59.7L1891.6 60.5L1882.3 59L1879.5 60.6L1884.3 61.4L1883.5 62.7L1874.5 65L1877.3 62.5L1872.7 60L1851 56L1840.5 53.1L1838.5 50.8L1829.8 49.7L1814.3 52.7L1791.8 52.8L1791.4 55.6L1776.8 57.7L1772.1 59.8L1769.6 61.7L1772.2 63.1L1766.9 65.6L1757.3 67.9L1742.7 67.9L1732.9 69.5L1728.6 67.3L1713 67.5L1713.3 64.2L1708.8 63.1L1713.8 58.3L1712.1 55.6L1712.4 53.9L1709.7 52.9L1719 51.2L1758.9 52L1762.3 50.5L1763.6 45.8L1752 42.2L1741.9 41.2L1741.3 39.5L1760.8 39.6L1758.7 36.9L1764.9 37.9L1780.2 36.1L1782.2 34.2L1796.6 32.6L1802.4 29.1L1824.8 28.1L1829.3 26.9L1824.8 23.3L1824.6 20.9L1827.6 19.6L1841 18.1L1838.8 20.1L1843.1 21.1L1834.8 23.5L1836.7 25.5L1843.4 26.1L1843.3 26.9L1853.7 25.8L1864.2 27.5L1887.2 24.9L1900.6 25.9L1911.2 24.1L1910 20.3L1913.3 18.9L1919.4 18.1L1924.7 19.8L1929.9 19.8L1932 16.6L1925.4 16L1924.8 14.7L1955.3 14L1962.8 12.7L1955.9 11.5L1921.7 13.1L1911.5 11L1913 8.7L1909.8 6.6L1918.9 3.7L1911.9 2.3L1888.7 6.2L1883.9 9.6L1894.9 12.5L1888.9 15.2L1882 15.8L1879.5 19.7L1875.8 22L1867.8 21.7L1864.1 23.6L1856.5 23.7L1843.9 15.4L1839.5 14L1826.5 16.7L1817.7 17.3L1808.7 16.1L1806.3 13.5L1804.2 8.1L1810.3 6.5L1840.6 2.1L2001.1 2.3L2014.7 3.6L2015.5 2.5L2031.6 2M1504.1 2.9L1490 6.4L1492.7 8.2L1486.4 12.5L1477.1 12.6L1467.4 10.7L1454.3 10.7L1447.9 9.4L1428.8 2.6"/></g>
+<path class="fl" data-a="CHN" data-b="USA" d="M170.6 60.3 Q570.2 8.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="AUS" data-b="USA" d="M385.5 238.3 Q677.6 8.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="SGP" data-b="AUS" d="M87.8 151.7 Q236.7 117.7 385.5 238.3" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="VNM" data-b="JPN" d="M101.0 105.0 Q212.4 36.2 323.7 70.2" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="PHL" data-b="JPN" d="M200.9 120.2 Q262.3 36.2 323.7 70.2" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="TPE" data-b="KOR" d="M204.1 95.6 Q222.2 31.7 240.3 65.7" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="MEX" data-b="CHN" d="M1120.2 108.8 Q645.4 26.3 170.6 60.3" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="PER" data-b="USA" d="M1265.4 183.1 Q1117.6 8.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="IDN" data-b="JPN" d="M107.5 169.4 Q215.6 36.2 323.7 70.2" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/><path class="fl" data-a="THA" data-b="JPN" d="M66.1 122.1 Q194.9 36.2 323.7 70.2" fill="none" stroke="#8FDCEA" stroke-opacity=".16" stroke-width=".8"/>
+<path class="fl" data-a="THA" data-b="AUS" d="M66.1 122.1 Q225.8 92.1 385.5 238.3" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="MYS" data-b="USA" d="M74.0 147.4 Q521.9 12.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="IDN" data-b="USA" d="M107.5 169.4 Q538.6 12.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="PHL" data-b="USA" d="M200.9 120.2 Q585.3 12.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="TPE" data-b="USA" d="M204.1 95.6 Q586.9 12.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="KOR" data-b="CAN" d="M240.3 65.7 Q601.7 8.1 963.1 38.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="CHN" data-b="PER" d="M170.6 60.3 Q718.0 30.3 1265.4 183.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="VNM" data-b="AUS" d="M101.0 105.0 Q243.2 75.0 385.5 238.3" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="SGP" data-b="JPN" d="M87.8 151.7 Q205.8 40.2 323.7 70.2" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="CHN" data-b="CAN" d="M170.6 60.3 Q566.9 8.1 963.1 38.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="HKG" data-b="USA" d="M156.2 102.0 Q562.9 12.1 969.7 42.1" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/><path class="fl" data-a="BRN" data-b="AUS" d="M160.8 143.1 Q273.1 113.1 385.5 238.3" fill="none" stroke="#8FDCEA" stroke-opacity=".14" stroke-width=".75"/>
+<g class="econ" data-e="AUS" data-name="澳大利亚"><circle class="hit" cx="385.5" cy="238.3" r="10" fill="transparent"/><circle class="n" cx="385.5" cy="238.3" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="385.5" y="226.3" text-anchor="middle" font-size="10" fill="#DDF3F6" fill-opacity=".80" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">澳大利亚</text></g><g class="econ" data-e="BRN" data-name="文莱"><circle class="hit" cx="160.8" cy="143.1" r="10" fill="transparent"/><circle class="n" cx="160.8" cy="143.1" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="170.8" y="135.1" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">文莱</text></g><g class="econ" data-e="CAN" data-name="加拿大"><circle class="hit" cx="963.1" cy="38.1" r="10" fill="transparent"/><circle class="n" cx="963.1" cy="38.1" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="963.1" y="26.1" text-anchor="middle" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">加拿大</text></g><g class="econ" data-e="CHL" data-name="智利"><circle class="hit" cx="1307.5" cy="233.8" r="10" fill="transparent"/><circle class="n" cx="1307.5" cy="233.8" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="1297.5" y="237.8" text-anchor="end" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">智利</text></g><g class="econ" data-e="CHN" data-name="中国"><circle class="hit" cx="170.6" cy="60.3" r="10" fill="transparent"/><circle class="n" cx="170.6" cy="60.3" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="180.6" y="50.3" text-anchor="start" font-size="10.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">中国</text></g><g class="econ" data-e="HKG" data-name="中国香港"><circle class="hit" cx="156.2" cy="102.0" r="10" fill="transparent"/><circle class="n" cx="156.2" cy="102.0" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="166.2" y="96.0" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">中国香港</text></g><g class="econ" data-e="IDN" data-name="印度尼西亚"><circle class="hit" cx="107.5" cy="169.4" r="10" fill="transparent"/><circle class="n" cx="107.5" cy="169.4" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="117.5" y="175.4" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">印度尼西亚</text></g><g class="econ" data-e="JPN" data-name="日本"><circle class="hit" cx="323.7" cy="70.2" r="10" fill="transparent"/><circle class="n" cx="323.7" cy="70.2" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="323.7" y="78.2" text-anchor="middle" font-size="10.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">日本</text></g><g class="econ" data-e="KOR" data-name="韩国"><circle class="hit" cx="240.3" cy="65.7" r="10" fill="transparent"/><circle class="n" cx="240.3" cy="65.7" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="240.3" y="53.7" text-anchor="middle" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">韩国</text></g><g class="econ" data-e="MYS" data-name="马来西亚"><circle class="hit" cx="74.0" cy="147.4" r="10" fill="transparent"/><circle class="n" cx="74.0" cy="147.4" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="84.0" y="141.4" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">马来西亚</text></g><g class="econ" data-e="MEX" data-name="墨西哥"><circle class="hit" cx="1120.2" cy="108.8" r="10" fill="transparent"/><circle class="n" cx="1120.2" cy="108.8" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="1120.2" y="116.8" text-anchor="middle" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">墨西哥</text></g><g class="econ" data-e="NZL" data-name="新西兰"><circle class="hit" cx="554.4" cy="252.5" r="10" fill="transparent"/><circle class="n" cx="554.4" cy="252.5" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="554.4" y="238.5" text-anchor="middle" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">新西兰</text></g><g class="econ" data-e="PNG" data-name="巴布亚新几内亚"><circle class="hit" cx="373.0" cy="177.0" r="10" fill="transparent"/><circle class="n" cx="373.0" cy="177.0" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="373.0" y="183.0" text-anchor="middle" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">巴布亚新几内亚</text></g><g class="econ" data-e="PER" data-name="秘鲁"><circle class="hit" cx="1265.4" cy="183.1" r="10" fill="transparent"/><circle class="n" cx="1265.4" cy="183.1" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="1255.4" y="177.1" text-anchor="end" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">秘鲁</text></g><g class="econ" data-e="PHL" data-name="菲律宾"><circle class="hit" cx="200.9" cy="120.2" r="10" fill="transparent"/><circle class="n" cx="200.9" cy="120.2" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="200.9" y="126.2" text-anchor="middle" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">菲律宾</text></g><g class="econ" data-e="RUS" data-name="俄罗斯"><circle class="hit" cx="272.5" cy="52.7" r="10" fill="transparent"/><circle class="n" cx="272.5" cy="52.7" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="272.5" y="46.7" text-anchor="middle" font-size="10" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">俄罗斯</text></g><g class="econ" data-e="SGP" data-name="新加坡"><circle class="hit" cx="87.8" cy="151.7" r="10" fill="transparent"/><circle class="n" cx="87.8" cy="151.7" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="97.8" y="165.7" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">新加坡</text></g><g class="econ" data-e="TPE" data-name="中国台北"><circle class="hit" cx="204.1" cy="95.6" r="10" fill="transparent"/><circle class="n" cx="204.1" cy="95.6" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="204.1" y="83.6" text-anchor="middle" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">中国台北</text></g><g class="econ" data-e="THA" data-name="泰国"><circle class="hit" cx="66.1" cy="122.1" r="10" fill="transparent"/><circle class="n" cx="66.1" cy="122.1" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="76.1" y="114.1" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">泰国</text></g><g class="econ" data-e="USA" data-name="美国"><circle class="hit" cx="969.7" cy="42.1" r="10" fill="transparent"/><circle class="n" cx="969.7" cy="42.1" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="969.7" y="54.1" text-anchor="middle" font-size="10.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">美国</text></g><g class="econ" data-e="VNM" data-name="越南"><circle class="hit" cx="101.0" cy="105.0" r="10" fill="transparent"/><circle class="n" cx="101.0" cy="105.0" r="2.6" fill="#CDEDF3" opacity=".9"/><text x="111.0" y="119.0" text-anchor="start" font-size="9.5" fill="#D6F0F4" fill-opacity=".72" stroke="#0B2C38" stroke-opacity=".55" stroke-width="2" paint-order="stroke" letter-spacing=".4">越南</text></g>
+<path d="M-40 268 C 110 242, 230 294, 370 268 S 630 242, 770 268 S 1030 294, 1240 268" fill="none" stroke="#9FD3DA" stroke-opacity=".07" stroke-width="1"/>
+<path d="M-40 288 C 110 262, 230 314, 370 288 S 630 262, 770 288 S 1030 314, 1240 288" fill="none" stroke="#9FD3DA" stroke-opacity=".04"/>
+</svg></div><div class="wrap">
+<div class="eyebrow">Asia-Pacific · Youth × STI</div>
+<h1>APEC 青年科创研究资料库</h1>
+<p>报道全库（632 条）、精选案例（59 案 / 123 报道）、项目库（445 条记录 → 414 个项目实体 / 严格符合 44 条）三个库并列，口径不同、计数分开；点开记录可查看原件，原件由本机直接提供，不复制、不改写。</p>
+<div class="stats" id="stats"></div><div class="econ-strip"><span class="econ-label">APEC · 21 个成员经济体</span><span class="econ-list">AUS · BRN · CAN · CHL · CHN · HKG · IDN · JPN · KOR · MYS · MEX · NZL · PNG · PER · PHL · RUS · SGP · TPE · THA · USA · VNM</span></div>
+</div></header>
+<nav class="tabs"><div class="wrap"><button data-tab="corpus" class="on">报道全库 632</button><button data-tab="cases">精选案例</button><button data-tab="projects">项目库</button><button data-tab="viz">数据可视化</button><button data-tab="about">说明与原件</button><button class="chip" id="compactBtn" aria-pressed="false" title="快捷键 C" style="margin-left:auto">紧凑</button></div></nav>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<main class="wrap"><div id="loading">正在加载资料库…</div>
+<section id="tab-cases" hidden>
+<div class="toolbar"><input id="cq" type="search" placeholder="搜案例标题 / 人物 / 报道标题…"><select id="cy"><option value="">全部年份</option></select><select id="cc"><option value="">全部机制</option></select><select id="cg"><option value="">全部来源等级</option><option>A</option><option>B</option><option>C</option></select><button class="btn ghost" id="cexport">导出当前筛选 CSV</button></div>
+<div class="muted" id="cinfo" style="margin-bottom:8px"></div><div class="thead" data-tab="cases"><button data-k="year">年份</button><button data-k="title" class="wide">标题</button><button data-k="cat">机制</button><button data-k="status">状态</button></div><div class="list" id="clist"></div>
+</section>
+<section id="tab-corpus">
+<div class="toolbar"><input id="oq" type="search" placeholder="搜标题 / 专题 / 主题词 / 来源…">
+<select id="ot"><option value="">全部专题</option></select>
+<select id="otier"><option value="">全部分级</option><option>核心</option><option>边缘</option><option>排除</option></select>
+<select id="oy"><option value="">全部年份</option></select><button class="btn ghost" id="oexport">导出当前筛选 CSV</button></div>
+<div class="muted" id="oinfo" style="margin-bottom:6px"></div><div class="thead" data-tab="corpus"><button data-k="date">日期</button><button data-k="title" class="wide">标题</button><button data-k="top">专题</button><button data-k="tier">分级</button></div><div class="list" id="olist"></div><div class="pg" id="opg"></div>
+</section>
+<section id="tab-projects" hidden>
+<div class="toolbar"><input id="pq" type="search" placeholder="搜项目名 / 主题 / 青年原句…"><select id="pt"><option value="">全部类型</option></select><select id="py"><option value="">全部年份</option></select><select id="ps"><option value="">全部官方状态</option></select><button class="chip on" id="pdedup">去重（414 实体）</button><button class="chip" id="pstrict">仅严格符合 44</button><button class="btn ghost" id="pexport">导出当前筛选 CSV</button></div>
+<div class="muted" id="pinfo" style="margin-bottom:8px"></div><div class="thead" data-tab="projects"><button data-k="year">年份</button><button data-k="title" class="wide">项目名称</button><button data-k="theme">主题</button><button data-k="type">类型</button></div><div class="list" id="plist"></div><div class="pg" id="ppg"></div>
+</section>
+<section id="tab-viz" hidden><!--VIZ_START--><style>
+.viz-wrap{padding:4px 0 40px}
+.viz-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:6px 0 18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:26px;color:var(--teal);line-height:1.1}
+.kpi span{font-size:12px;color:var(--text2)}.kpi i{display:block;font-style:normal;font-size:11px;color:var(--text3);margin-top:2px}
+.viz-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px;align-items:stretch}
+.viz-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px 18px;box-shadow:var(--shadow);position:relative;display:flex;flex-direction:column;justify-content:flex-start;height:100%;min-height:330px;transition:box-shadow .2s}
+@keyframes vizIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.viz-dl{position:absolute;right:12px;bottom:10px;border:1px solid #D6E2E5;background:#fff;color:#51617A;border-radius:6px;font-size:11px;padding:2px 8px;cursor:pointer;opacity:0;transition:opacity .15s}
+.viz-card:hover .viz-dl{opacity:1}
+.viz-card:hover{box-shadow:0 10px 26px rgba(13,53,69,.10)}
+.viz-card.wide{grid-column:1 / -1}
+.viz-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.viz-h b{font-size:14px}.viz-h span{font-size:11.5px;color:var(--text3)}
+.viz{width:100%;height:auto;display:block;overflow:visible}
+.viz .vk{font-size:11px;fill:#51617A}.viz .vv{font-size:11px;fill:#8491A6}
+.viz .dn{font-size:24px;font-weight:700;fill:#0D3545}.viz .dl{font-size:10px;fill:#8491A6}
+.viz .tk{font-size:10.5px;fill:#0D3545;font-weight:600}.viz .tv{font-size:10px;fill:#2E6E7A}.viz .hv{font-size:10px;fill:#0D3545;font-weight:600}.viz .fk{font-size:12px;fill:#12313F;font-weight:600}.viz .fv{font-size:12px;fill:#2E6E7A;font-weight:700}.viz .vn{font-size:10.5px;fill:#8491A6}
+.viz-donut{max-width:300px;margin:0 auto}
+.lg{font-size:11.5px;color:var(--text2);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.lg i{width:9px;height:9px;border-radius:2px;display:inline-block}
+.viz-card .bar{transition:opacity .15s}.viz-card .bar:hover{opacity:.78}
+.viz-sec{font-size:15px;font-weight:700;color:var(--teal);margin:22px 0 4px;display:flex;align-items:center;gap:8px}
+.viz-sec:before{content:"";width:4px;height:15px;background:var(--teal2);border-radius:2px;display:inline-block}
+.viz-note{font-size:12px;color:var(--text3);margin:0 0 6px}
+.viz-subnav{position:sticky;top:52px;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:12px;background:#F4F7F8;padding:10px 0;margin-bottom:6px;border-bottom:1px solid #E4EBED}
+.viz-tabs{display:flex;gap:6px;overflow:auto}
+.viz-tabs button{border:1px solid #D6E2E5;background:#fff;color:#51617A;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.viz-tabs button.on{background:#0D3545;border-color:#0D3545;color:#fff}
+.viz-hint{font-size:11.5px;color:#8491A6;white-space:nowrap}
+.viz-block{display:none}.viz-block.on{display:block}
+.viz-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:900px){.viz-grid,.viz-grid-3{grid-template-columns:1fr!important}.viz-kpis{grid-template-columns:repeat(2,1fr)!important}.viz-hint{display:none}}
+</style>
+<div class="viz-wrap">
+<div class="viz-subnav"><div class="viz-tabs"><button class="on" data-block="overview" onclick="vizBlock('overview')">概览</button><button data-block="corpus" onclick="vizBlock('corpus')">报道全库 632</button><button data-block="cases" onclick="vizBlock('cases')">精选 59/123</button><button data-block="projects" onclick="vizBlock('projects')">项目 445</button></div><span class="viz-hint">每张图悬停看数值，右上角可下载 SVG</span></div>
+<div class="viz-block on" data-block="overview">
+<div class="viz-kpis"><div class="kpi"><b>632</b><span>报道全库</span><i>1995–2026</i></div><div class="kpi"><b>123</b><span>精选报道</span><i>59 案</i></div><div class="kpi"><b>445</b><span>项目记录</span><i>2006–2026</i></div><div class="kpi"><b>414</b><span>项目实体</span><i>合并后</i></div><div class="kpi"><b>44</b><span>严格符合</span><i>四项条件</i></div><div class="kpi"><b>444</b><span>可看原件</span><i>项目 PDF</i></div></div>
+<div class="viz-card wide"><div class="viz-h"><b>三库年度节奏</b><span>单位不同，只比节奏不比高低｜全库 617/632 条有年份、精选 99/123 有日期</span></div><svg viewBox="0 0 1180 240" class="viz" role="img"><line x1="34" y1="214.0" x2="1168" y2="214.0" stroke="#E9EFF1"/><text x="0" y="218.0" class="vv">0</text><line x1="34" y1="147.3" x2="1168" y2="147.3" stroke="#E9EFF1"/><text x="0" y="151.3" class="vv">29</text><line x1="34" y1="80.7" x2="1168" y2="80.7" stroke="#E9EFF1"/><text x="0" y="84.7" class="vv">58</text><line x1="34" y1="14.0" x2="1168" y2="14.0" stroke="#E9EFF1"/><text x="0" y="18.0" class="vv">87</text><text x="34.0" y="234" text-anchor="start" class="vk">1995</text><text x="143.7" y="234" text-anchor="middle" class="vk">1998</text><text x="253.5" y="234" text-anchor="middle" class="vk">2001</text><text x="363.2" y="234" text-anchor="middle" class="vk">2004</text><text x="473.0" y="234" text-anchor="middle" class="vk">2007</text><text x="582.7" y="234" text-anchor="middle" class="vk">2010</text><text x="692.5" y="234" text-anchor="middle" class="vk">2013</text><text x="802.2" y="234" text-anchor="middle" class="vk">2016</text><text x="911.9" y="234" text-anchor="middle" class="vk">2019</text><text x="1021.7" y="234" text-anchor="middle" class="vk">2022</text><text x="1168.0" y="234" text-anchor="end" class="vk">2026</text><polyline points="34.0,209.4 70.6,204.8 107.2,195.6 143.7,195.6 180.3,202.5 216.9,197.9 253.5,204.8 290.1,204.8 326.6,209.4 363.2,177.2 399.8,197.9 436.4,204.8 473.0,200.2 509.5,191.0 546.1,191.0 582.7,186.4 619.3,188.7 655.9,177.2 692.5,181.8 729.0,174.9 765.6,165.7 802.2,186.4 838.8,145.0 875.4,156.5 911.9,140.4 948.5,145.0 985.1,106.0 1021.7,119.7 1058.3,131.2 1094.8,126.6 1131.4,96.8 1168.0,14.0" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-linejoin="round"/><circle cx="34.0" cy="209.4" r="3" fill="#0072B2"><title>1995 报道全库 632：2</title></circle><circle cx="70.6" cy="204.8" r="3" fill="#0072B2"><title>1996 报道全库 632：4</title></circle><circle cx="107.2" cy="195.6" r="3" fill="#0072B2"><title>1997 报道全库 632：8</title></circle><circle cx="143.7" cy="195.6" r="3" fill="#0072B2"><title>1998 报道全库 632：8</title></circle><circle cx="180.3" cy="202.5" r="3" fill="#0072B2"><title>1999 报道全库 632：5</title></circle><circle cx="216.9" cy="197.9" r="3" fill="#0072B2"><title>2000 报道全库 632：7</title></circle><circle cx="253.5" cy="204.8" r="3" fill="#0072B2"><title>2001 报道全库 632：4</title></circle><circle cx="290.1" cy="204.8" r="3" fill="#0072B2"><title>2002 报道全库 632：4</title></circle><circle cx="326.6" cy="209.4" r="3" fill="#0072B2"><title>2003 报道全库 632：2</title></circle><circle cx="363.2" cy="177.2" r="3" fill="#0072B2"><title>2004 报道全库 632：16</title></circle><circle cx="399.8" cy="197.9" r="3" fill="#0072B2"><title>2005 报道全库 632：7</title></circle><circle cx="436.4" cy="204.8" r="3" fill="#0072B2"><title>2006 报道全库 632：4</title></circle><circle cx="473.0" cy="200.2" r="3" fill="#0072B2"><title>2007 报道全库 632：6</title></circle><circle cx="509.5" cy="191.0" r="3" fill="#0072B2"><title>2008 报道全库 632：10</title></circle><circle cx="546.1" cy="191.0" r="3" fill="#0072B2"><title>2009 报道全库 632：10</title></circle><circle cx="582.7" cy="186.4" r="3" fill="#0072B2"><title>2010 报道全库 632：12</title></circle><circle cx="619.3" cy="188.7" r="3" fill="#0072B2"><title>2011 报道全库 632：11</title></circle><circle cx="655.9" cy="177.2" r="3" fill="#0072B2"><title>2012 报道全库 632：16</title></circle><circle cx="692.5" cy="181.8" r="3" fill="#0072B2"><title>2013 报道全库 632：14</title></circle><circle cx="729.0" cy="174.9" r="3" fill="#0072B2"><title>2014 报道全库 632：17</title></circle><circle cx="765.6" cy="165.7" r="3" fill="#0072B2"><title>2015 报道全库 632：21</title></circle><circle cx="802.2" cy="186.4" r="3" fill="#0072B2"><title>2016 报道全库 632：12</title></circle><circle cx="838.8" cy="145.0" r="3" fill="#0072B2"><title>2017 报道全库 632：30</title></circle><circle cx="875.4" cy="156.5" r="3" fill="#0072B2"><title>2018 报道全库 632：25</title></circle><circle cx="911.9" cy="140.4" r="3" fill="#0072B2"><title>2019 报道全库 632：32</title></circle><circle cx="948.5" cy="145.0" r="3" fill="#0072B2"><title>2020 报道全库 632：30</title></circle><circle cx="985.1" cy="106.0" r="3" fill="#0072B2"><title>2021 报道全库 632：47</title></circle><circle cx="1021.7" cy="119.7" r="3" fill="#0072B2"><title>2022 报道全库 632：41</title></circle><circle cx="1058.3" cy="131.2" r="3" fill="#0072B2"><title>2023 报道全库 632：36</title></circle><circle cx="1094.8" cy="126.6" r="3" fill="#0072B2"><title>2024 报道全库 632：38</title></circle><circle cx="1131.4" cy="96.8" r="3" fill="#0072B2"><title>2025 报道全库 632：51</title></circle><circle cx="1168.0" cy="14.0" r="3" fill="#0072B2"><title>2026 报道全库 632：87</title></circle><polyline points="34.0,214.0 70.6,214.0 107.2,214.0 143.7,214.0 180.3,214.0 216.9,214.0 253.5,214.0 290.1,214.0 326.6,214.0 363.2,204.8 399.8,214.0 436.4,214.0 473.0,214.0 509.5,211.7 546.1,214.0 582.7,214.0 619.3,204.8 655.9,209.4 692.5,207.1 729.0,204.8 765.6,204.8 802.2,207.1 838.8,202.5 875.4,202.5 911.9,204.8 948.5,204.8 985.1,193.3 1021.7,200.2 1058.3,197.9 1094.8,209.4 1131.4,202.5 1168.0,151.9" fill="none" stroke="#009E73" stroke-width="2.2" stroke-linejoin="round"/><circle cx="363.2" cy="204.8" r="3" fill="#009E73"><title>2004 精选报道 123：4</title></circle><circle cx="509.5" cy="211.7" r="3" fill="#009E73"><title>2008 精选报道 123：1</title></circle><circle cx="619.3" cy="204.8" r="3" fill="#009E73"><title>2011 精选报道 123：4</title></circle><circle cx="655.9" cy="209.4" r="3" fill="#009E73"><title>2012 精选报道 123：2</title></circle><circle cx="692.5" cy="207.1" r="3" fill="#009E73"><title>2013 精选报道 123：3</title></circle><circle cx="729.0" cy="204.8" r="3" fill="#009E73"><title>2014 精选报道 123：4</title></circle><circle cx="765.6" cy="204.8" r="3" fill="#009E73"><title>2015 精选报道 123：4</title></circle><circle cx="802.2" cy="207.1" r="3" fill="#009E73"><title>2016 精选报道 123：3</title></circle><circle cx="838.8" cy="202.5" r="3" fill="#009E73"><title>2017 精选报道 123：5</title></circle><circle cx="875.4" cy="202.5" r="3" fill="#009E73"><title>2018 精选报道 123：5</title></circle><circle cx="911.9" cy="204.8" r="3" fill="#009E73"><title>2019 精选报道 123：4</title></circle><circle cx="948.5" cy="204.8" r="3" fill="#009E73"><title>2020 精选报道 123：4</title></circle><circle cx="985.1" cy="193.3" r="3" fill="#009E73"><title>2021 精选报道 123：9</title></circle><circle cx="1021.7" cy="200.2" r="3" fill="#009E73"><title>2022 精选报道 123：6</title></circle><circle cx="1058.3" cy="197.9" r="3" fill="#009E73"><title>2023 精选报道 123：7</title></circle><circle cx="1094.8" cy="209.4" r="3" fill="#009E73"><title>2024 精选报道 123：2</title></circle><circle cx="1131.4" cy="202.5" r="3" fill="#009E73"><title>2025 精选报道 123：5</title></circle><circle cx="1168.0" cy="151.9" r="3" fill="#009E73"><title>2026 精选报道 123：27</title></circle><polyline points="34.0,214.0 70.6,214.0 107.2,214.0 143.7,214.0 180.3,214.0 216.9,214.0 253.5,214.0 290.1,214.0 326.6,214.0 363.2,214.0 399.8,214.0 436.4,200.2 473.0,211.7 509.5,202.5 546.1,197.9 582.7,184.1 619.3,193.3 655.9,202.5 692.5,181.8 729.0,174.9 765.6,184.1 802.2,177.2 838.8,142.7 875.4,133.5 911.9,92.2 948.5,140.4 985.1,165.7 1021.7,151.9 1058.3,131.2 1094.8,140.4 1131.4,147.3 1168.0,115.1" fill="none" stroke="#D55E00" stroke-width="2.2" stroke-linejoin="round"/><circle cx="436.4" cy="200.2" r="3" fill="#D55E00"><title>2006 项目 445：6</title></circle><circle cx="473.0" cy="211.7" r="3" fill="#D55E00"><title>2007 项目 445：1</title></circle><circle cx="509.5" cy="202.5" r="3" fill="#D55E00"><title>2008 项目 445：5</title></circle><circle cx="546.1" cy="197.9" r="3" fill="#D55E00"><title>2009 项目 445：7</title></circle><circle cx="582.7" cy="184.1" r="3" fill="#D55E00"><title>2010 项目 445：13</title></circle><circle cx="619.3" cy="193.3" r="3" fill="#D55E00"><title>2011 项目 445：9</title></circle><circle cx="655.9" cy="202.5" r="3" fill="#D55E00"><title>2012 项目 445：5</title></circle><circle cx="692.5" cy="181.8" r="3" fill="#D55E00"><title>2013 项目 445：14</title></circle><circle cx="729.0" cy="174.9" r="3" fill="#D55E00"><title>2014 项目 445：17</title></circle><circle cx="765.6" cy="184.1" r="3" fill="#D55E00"><title>2015 项目 445：13</title></circle><circle cx="802.2" cy="177.2" r="3" fill="#D55E00"><title>2016 项目 445：16</title></circle><circle cx="838.8" cy="142.7" r="3" fill="#D55E00"><title>2017 项目 445：31</title></circle><circle cx="875.4" cy="133.5" r="3" fill="#D55E00"><title>2018 项目 445：35</title></circle><circle cx="911.9" cy="92.2" r="3" fill="#D55E00"><title>2019 项目 445：53</title></circle><circle cx="948.5" cy="140.4" r="3" fill="#D55E00"><title>2020 项目 445：32</title></circle><circle cx="985.1" cy="165.7" r="3" fill="#D55E00"><title>2021 项目 445：21</title></circle><circle cx="1021.7" cy="151.9" r="3" fill="#D55E00"><title>2022 项目 445：27</title></circle><circle cx="1058.3" cy="131.2" r="3" fill="#D55E00"><title>2023 项目 445：36</title></circle><circle cx="1094.8" cy="140.4" r="3" fill="#D55E00"><title>2024 项目 445：32</title></circle><circle cx="1131.4" cy="147.3" r="3" fill="#D55E00"><title>2025 项目 445：29</title></circle><circle cx="1168.0" cy="115.1" r="3" fill="#D55E00"><title>2026 项目 445：43</title></circle></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>报道全库 632</span><span class="lg"><i style="background:#009E73"></i>精选报道 123</span><span class="lg"><i style="background:#D55E00"></i>项目 445</span></div></div>
+<div class="viz-grid viz-grid-3">
+<div class="viz-card "><div class="viz-h"><b>报道全库分级</b><span>核心 / 边缘 / 排除</span></div><div class="viz-donut"><svg viewBox="0 0 190 190" class="viz" role="img"><path d="M 95.00 12.00 A 83.00 83.00 0 0 1 163.20 142.31" fill="none" stroke="#0072B2" stroke-width="24"><title>核心：219条报道（34.7%）</title></path><path d="M 163.20 142.31 A 83.00 83.00 0 0 1 12.00 95.83" fill="none" stroke="#009E73" stroke-width="24"><title>边缘：254条报道（40.2%）</title></path><path d="M 12.00 95.83 A 83.00 83.00 0 0 1 95.00 12.00" fill="none" stroke="#D55E00" stroke-width="24"><title>排除：159条报道（25.2%）</title></path><text x="95.0" y="97.0" text-anchor="middle" class="dn">632</text><text x="95.0" y="115.0" text-anchor="middle" class="dl">条报道</text></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>核心 <b>219</b></span><span class="lg"><i style="background:#009E73"></i>边缘 <b>254</b></span><span class="lg"><i style="background:#D55E00"></i>排除 <b>159</b></span></div></div></div>
+<div class="viz-card "><div class="viz-h"><b>精选报道等级</b><span>A / B / C / 未标级</span></div><div class="viz-donut"><svg viewBox="0 0 190 190" class="viz" role="img"><path d="M 95.00 12.00 A 83.00 83.00 0 1 1 71.99 174.75" fill="none" stroke="#0072B2" stroke-width="24"><title>A：67条报道（54.5%）</title></path><path d="M 71.99 174.75 A 83.00 83.00 0 0 1 27.73 143.61" fill="none" stroke="#009E73" stroke-width="24"><title>B：13条报道（10.6%）</title></path><path d="M 27.73 143.61 A 83.00 83.00 0 0 1 62.02 18.83" fill="none" stroke="#D55E00" stroke-width="24"><title>C：35条报道（28.5%）</title></path><path d="M 62.02 18.83 A 83.00 83.00 0 0 1 95.00 12.00" fill="none" stroke="#CC79A7" stroke-width="24"><title>未标级：8条报道（6.5%）</title></path><text x="95.0" y="97.0" text-anchor="middle" class="dn">123</text><text x="95.0" y="115.0" text-anchor="middle" class="dl">条报道</text></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>A <b>67</b></span><span class="lg"><i style="background:#009E73"></i>B <b>13</b></span><span class="lg"><i style="background:#D55E00"></i>C <b>35</b></span><span class="lg"><i style="background:#CC79A7"></i>未标级 <b>8</b></span></div></div></div>
+<div class="viz-card "><div class="viz-h"><b>项目判读构成</b><span>证据是否支持「青年参与」</span></div><div class="viz-donut"><svg viewBox="0 0 190 190" class="viz" role="img"><path d="M 95.00 12.00 A 83.00 83.00 0 1 1 24.73 139.18" fill="none" stroke="#0072B2" stroke-width="24"><title>证据不足：294条记录（66.1%）</title></path><path d="M 24.73 139.18 A 83.00 83.00 0 0 1 53.58 23.07" fill="none" stroke="#009E73" stroke-width="24"><title>涉及青年：114条记录（25.6%）</title></path><path d="M 53.58 23.07 A 83.00 83.00 0 0 1 76.41 14.11" fill="none" stroke="#D55E00" stroke-width="24"><title>撤回/撤销：21条记录（4.7%）</title></path><path d="M 76.41 14.11 A 83.00 83.00 0 0 1 95.00 12.00" fill="none" stroke="#CC79A7" stroke-width="24"><title>其他：16条记录（3.6%）</title></path><text x="95.0" y="97.0" text-anchor="middle" class="dn">445</text><text x="95.0" y="115.0" text-anchor="middle" class="dl">条记录</text></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>证据不足 <b>294</b></span><span class="lg"><i style="background:#009E73"></i>涉及青年 <b>114</b></span><span class="lg"><i style="background:#D55E00"></i>撤回/撤销 <b>21</b></span><span class="lg"><i style="background:#CC79A7"></i>其他 <b>16</b></span></div></div></div>
+</div>
+</div>
+<div class="viz-block" data-block="corpus"><p class="viz-note">632 条全景语料（1995–2026），按分级、专题、文档类型、科技领域、青年角色与来源拆分；其中「排除」159 条。</p>
+<div class="viz-grid">
+<div class="viz-card "><div class="viz-h"><b>相关性分级</b><span>核心 / 边缘 / 排除</span></div><div class="viz-donut"><svg viewBox="0 0 190 190" class="viz" role="img"><path d="M 95.00 12.00 A 83.00 83.00 0 0 1 163.20 142.31" fill="none" stroke="#0072B2" stroke-width="24"><title>核心：219条报道（34.7%）</title></path><path d="M 163.20 142.31 A 83.00 83.00 0 0 1 12.00 95.83" fill="none" stroke="#009E73" stroke-width="24"><title>边缘：254条报道（40.2%）</title></path><path d="M 12.00 95.83 A 83.00 83.00 0 0 1 95.00 12.00" fill="none" stroke="#D55E00" stroke-width="24"><title>排除：159条报道（25.2%）</title></path><text x="95.0" y="97.0" text-anchor="middle" class="dn">632</text><text x="95.0" y="115.0" text-anchor="middle" class="dl">条报道</text></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>核心 <b>219</b></span><span class="lg"><i style="background:#009E73"></i>边缘 <b>254</b></span><span class="lg"><i style="background:#D55E00"></i>排除 <b>159</b></span></div></div></div>
+<div class="viz-card "><div class="viz-h"><b>专题 Top8</b><span>点击可跳到该专题列表</span></div><svg viewBox="0 0 600 288" class="viz" role="img"><rect x="200" y="0" width="344" height="20" rx="10" fill="#0B4F6C" class="bar" data-go="corpus-top|其他（apec.org 全站检索）" style="cursor:pointer"><title>其他（apec.org 全站检索）：283</title></rect><rect x="200" y="36" width="161" height="20" rx="10" fill="#16607A" class="bar" data-go="corpus-top|科学、技术与创新政策伙伴关系（PPSTI）" style="cursor:pointer"><title>科学、技术与创新政策伙伴关系（PPSTI）：133</title></rect><rect x="200" y="72" width="63" height="20" rx="10" fill="#24718A" class="bar" data-go="corpus-top|ASPIRE 青年科学家奖" style="cursor:pointer"><title>ASPIRE 青年科学家奖：52</title></rect><rect x="200" y="108" width="57" height="20" rx="10" fill="#35829A" class="bar" data-go="corpus-top|妇女与青年赋权" style="cursor:pointer"><title>妇女与青年赋权：47</title></rect><rect x="200" y="144" width="53" height="20" rx="10" fill="#4A94A9" class="bar" data-go="corpus-top|APEC 研究中心联席会议（ASCC）" style="cursor:pointer"><title>APEC 研究中心联席会议（ASCC）：44</title></rect><rect x="200" y="180" width="24" height="20" rx="10" fill="#63A6B8" class="bar" data-go="corpus-top|ABAC 菲律宾官网" style="cursor:pointer"><title>ABAC 菲律宾官网：20</title></rect><rect x="200" y="216" width="20" height="20" rx="10" fill="#7FB9C8" class="bar" data-go="corpus-top|未来之声（Voices of the Future）" style="cursor:pointer"><title>未来之声（Voices of the Future）：17</title></rect><rect x="200" y="252" width="15" height="20" rx="10" fill="#9BCBD6" class="bar" data-go="corpus-top|教育网络（EDNET）" style="cursor:pointer"><title>教育网络（EDNET）：13</title></rect><text x="552" y="17" class="vv">283</text><text x="0" y="17" class="vk">其他（apec.org 全站检索）</text><text x="369" y="53" class="vv">133</text><text x="0" y="53" class="vk">科学、技术与创新政策伙伴关系（PPS…</text><text x="271" y="89" class="vv">52</text><text x="0" y="89" class="vk">ASPIRE 青年科学家奖</text><text x="265" y="125" class="vv">47</text><text x="0" y="125" class="vk">妇女与青年赋权</text><text x="261" y="161" class="vv">44</text><text x="0" y="161" class="vk">APEC 研究中心联席会议（ASCC…</text><text x="232" y="197" class="vv">20</text><text x="0" y="197" class="vk">ABAC 菲律宾官网</text><text x="228" y="233" class="vv">17</text><text x="0" y="233" class="vk">未来之声（Voices of the…</text><text x="223" y="269" class="vv">13</text><text x="0" y="269" class="vk">教育网络（EDNET）</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>文档类型</b></div><svg viewBox="0 0 560 216" class="viz" role="img"><rect x="150" y="0" width="354" height="20" rx="10" fill="#0B4F6C"><title>新闻报道类：293</title></rect><rect x="150" y="36" width="163" height="20" rx="10" fill="#16607A"><title>出版物类：135</title></rect><rect x="150" y="72" width="149" height="20" rx="10" fill="#24718A"><title>官方文件类：124</title></rect><rect x="150" y="108" width="57" height="20" rx="10" fill="#35829A"><title>项目活动页：48</title></rect><rect x="150" y="144" width="25" height="20" rx="10" fill="#4A94A9"><title>其他：21</title></rect><rect x="150" y="180" width="13" height="20" rx="10" fill="#63A6B8"><title>机构介绍页：11</title></rect><text x="512" y="17" class="vv">293</text><text x="0" y="17" class="vk">新闻报道类</text><text x="321" y="53" class="vv">135</text><text x="0" y="53" class="vk">出版物类</text><text x="307" y="89" class="vv">124</text><text x="0" y="89" class="vk">官方文件类</text><text x="215" y="125" class="vv">48</text><text x="0" y="125" class="vk">项目活动页</text><text x="183" y="161" class="vv">21</text><text x="0" y="161" class="vk">其他</text><text x="171" y="197" class="vv">11</text><text x="0" y="197" class="vk">机构介绍页</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>科技领域 Top10</b><span>编码 T01–T11</span></div><svg viewBox="0 0 600 360" class="viz" role="img"><rect x="210" y="0" width="334" height="20" rx="10" fill="#0B4F6C"><title>T09 教育与人才培养（STEM）：402</title></rect><rect x="210" y="36" width="208" height="20" rx="10" fill="#16607A"><title>T02 数字技术与平台经济：251</title></rect><rect x="210" y="72" width="197" height="20" rx="10" fill="#24718A"><title>T05 绿色低碳与能源科技：238</title></rect><rect x="210" y="108" width="195" height="20" rx="10" fill="#35829A"><title>T11 基础科学与研究能力：235</title></rect><rect x="210" y="144" width="180" height="20" rx="10" fill="#4A94A9"><title>T04 生物科技与健康医疗：217</title></rect><rect x="210" y="180" width="129" height="20" rx="10" fill="#63A6B8"><title>T10 创业创新与商业模式：156</title></rect><rect x="210" y="216" width="108" height="20" rx="10" fill="#7FB9C8"><title>T01 人工智能与算法：131</title></rect><rect x="210" y="252" width="99" height="20" rx="10" fill="#9BCBD6"><title>T06 农业与食品科技：120</title></rect><rect x="210" y="288" width="84" height="20" rx="10" fill="#B7DBE3"><title>T07 先进制造与材料：102</title></rect><rect x="210" y="324" width="81" height="20" rx="10" fill="#D2E9EE"><title>T08 航天与海洋科技：98</title></rect><text x="552" y="17" class="vv">402</text><text x="0" y="17" class="vk">T09 教育与人才培养（STEM）</text><text x="426" y="53" class="vv">251</text><text x="0" y="53" class="vk">T02 数字技术与平台经济</text><text x="415" y="89" class="vv">238</text><text x="0" y="89" class="vk">T05 绿色低碳与能源科技</text><text x="413" y="125" class="vv">235</text><text x="0" y="125" class="vk">T11 基础科学与研究能力</text><text x="398" y="161" class="vv">217</text><text x="0" y="161" class="vk">T04 生物科技与健康医疗</text><text x="347" y="197" class="vv">156</text><text x="0" y="197" class="vk">T10 创业创新与商业模式</text><text x="326" y="233" class="vv">131</text><text x="0" y="233" class="vk">T01 人工智能与算法</text><text x="317" y="269" class="vv">120</text><text x="0" y="269" class="vk">T06 农业与食品科技</text><text x="302" y="305" class="vv">102</text><text x="0" y="305" class="vk">T07 先进制造与材料</text><text x="299" y="341" class="vv">98</text><text x="0" y="341" class="vk">T08 航天与海洋科技</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>青年角色 Top8</b><span>编码 Y01–Y08；NA=未提及</span></div><svg viewBox="0 0 620 288" class="viz" role="img"><rect x="210" y="0" width="354" height="20" rx="10" fill="#0B4F6C"><title>未明确提及青年：199</title></rect><rect x="210" y="36" width="256" height="20" rx="10" fill="#16607A"><title>泛称“青年”：144</title></rect><rect x="210" y="72" width="227" height="20" rx="10" fill="#24718A"><title>女青年：128</title></rect><rect x="210" y="108" width="206" height="20" rx="10" fill="#35829A"><title>青年研究者/学生：116</title></rect><rect x="210" y="144" width="165" height="20" rx="10" fill="#4A94A9"><title>青年劳动力/求职者：93</title></rect><rect x="210" y="180" width="158" height="20" rx="10" fill="#63A6B8"><title>青年原住民/弱势群体：89</title></rect><rect x="210" y="216" width="35" height="20" rx="10" fill="#7FB9C8"><title>青年领袖/青年代表：20</title></rect><rect x="210" y="252" width="30" height="20" rx="10" fill="#9BCBD6"><title>青年创业者/企业家：17</title></rect><text x="572" y="17" class="vv">199</text><text x="0" y="17" class="vk">未明确提及青年</text><text x="474" y="53" class="vv">144</text><text x="0" y="53" class="vk">泛称“青年”</text><text x="445" y="89" class="vv">128</text><text x="0" y="89" class="vk">女青年</text><text x="424" y="125" class="vv">116</text><text x="0" y="125" class="vk">青年研究者/学生</text><text x="383" y="161" class="vv">93</text><text x="0" y="161" class="vk">青年劳动力/求职者</text><text x="376" y="197" class="vv">89</text><text x="0" y="197" class="vk">青年原住民/弱势群体</text><text x="253" y="233" class="vv">20</text><text x="0" y="233" class="vk">青年领袖/青年代表</text><text x="248" y="269" class="vv">17</text><text x="0" y="269" class="vk">青年创业者/企业家</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>来源结构</b></div><div class="viz-donut"><svg viewBox="0 0 190 190" class="viz" role="img"><path d="M 95.00 12.00 A 83.00 83.00 0 1 1 17.85 125.62" fill="none" stroke="#0072B2" stroke-width="24"><title>apec.org：436条（69.0%）</title></path><path d="M 17.85 125.62 A 83.00 83.00 0 0 1 47.02 27.27" fill="none" stroke="#009E73" stroke-width="24"><title>APEC秘书处：134条（21.2%）</title></path><path d="M 47.02 27.27 A 83.00 83.00 0 0 1 95.00 12.00" fill="none" stroke="#D55E00" stroke-width="24"><title>第三方机构：62条（9.8%）</title></path><text x="95.0" y="97.0" text-anchor="middle" class="dn">632</text><text x="95.0" y="115.0" text-anchor="middle" class="dl">条</text></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>apec.org <b>436</b></span><span class="lg"><i style="background:#009E73"></i>APEC秘书处 <b>134</b></span><span class="lg"><i style="background:#D55E00"></i>第三方机构 <b>62</b></span></div></div></div>
+<div class="viz-card "><div class="viz-h"><b>年度 × 分级</b><span>2014–2026 堆叠</span></div><svg viewBox="0 0 600 220" class="viz" role="img"><line x1="30" y1="196.0" x2="590" y2="196.0" stroke="#E9EFF1"/><text x="0" y="200.0" class="vv">0</text><line x1="30" y1="134.0" x2="590" y2="134.0" stroke="#E9EFF1"/><text x="0" y="138.0" class="vv">29</text><line x1="30" y1="72.0" x2="590" y2="72.0" stroke="#E9EFF1"/><text x="0" y="76.0" class="vv">58</text><line x1="30" y1="10.0" x2="590" y2="10.0" stroke="#E9EFF1"/><text x="0" y="14.0" class="vv">87</text><rect x="38.2" y="185.3" width="26.7" height="10.7" fill="#2E6E7A" rx="1"><title>2014 核心：5</title></rect><rect x="38.2" y="172.5" width="26.7" height="12.8" fill="#4E93A0" rx="1"><title>2014 边缘：6</title></rect><rect x="38.2" y="159.7" width="26.7" height="12.8" fill="#A9CDD3" rx="1"><title>2014 排除：6</title></rect><text x="51.5" y="214" text-anchor="middle" class="vk">14</text><rect x="81.3" y="176.8" width="26.7" height="19.2" fill="#2E6E7A" rx="1"><title>2015 核心：9</title></rect><rect x="81.3" y="166.1" width="26.7" height="10.7" fill="#4E93A0" rx="1"><title>2015 边缘：5</title></rect><rect x="81.3" y="151.1" width="26.7" height="15.0" fill="#A9CDD3" rx="1"><title>2015 排除：7</title></rect><rect x="124.3" y="185.3" width="26.7" height="10.7" fill="#2E6E7A" rx="1"><title>2016 核心：5</title></rect><rect x="124.3" y="176.8" width="26.7" height="8.6" fill="#4E93A0" rx="1"><title>2016 边缘：4</title></rect><rect x="124.3" y="170.3" width="26.7" height="6.4" fill="#A9CDD3" rx="1"><title>2016 排除：3</title></rect><text x="137.7" y="214" text-anchor="middle" class="vk">16</text><rect x="167.4" y="176.8" width="26.7" height="19.2" fill="#2E6E7A" rx="1"><title>2017 核心：9</title></rect><rect x="167.4" y="149.0" width="26.7" height="27.8" fill="#4E93A0" rx="1"><title>2017 边缘：13</title></rect><rect x="167.4" y="131.9" width="26.7" height="17.1" fill="#A9CDD3" rx="1"><title>2017 排除：8</title></rect><rect x="210.5" y="183.2" width="26.7" height="12.8" fill="#2E6E7A" rx="1"><title>2018 核心：6</title></rect><rect x="210.5" y="161.8" width="26.7" height="21.4" fill="#4E93A0" rx="1"><title>2018 边缘：10</title></rect><rect x="210.5" y="142.6" width="26.7" height="19.2" fill="#A9CDD3" rx="1"><title>2018 排除：9</title></rect><text x="223.8" y="214" text-anchor="middle" class="vk">18</text><rect x="253.6" y="174.6" width="26.7" height="21.4" fill="#2E6E7A" rx="1"><title>2019 核心：10</title></rect><rect x="253.6" y="144.7" width="26.7" height="29.9" fill="#4E93A0" rx="1"><title>2019 边缘：14</title></rect><rect x="253.6" y="127.6" width="26.7" height="17.1" fill="#A9CDD3" rx="1"><title>2019 排除：8</title></rect><rect x="296.6" y="174.6" width="26.7" height="21.4" fill="#2E6E7A" rx="1"><title>2020 核心：10</title></rect><rect x="296.6" y="142.6" width="26.7" height="32.1" fill="#4E93A0" rx="1"><title>2020 边缘：15</title></rect><rect x="296.6" y="131.9" width="26.7" height="10.7" fill="#A9CDD3" rx="1"><title>2020 排除：5</title></rect><text x="310.0" y="214" text-anchor="middle" class="vk">20</text><rect x="339.7" y="166.1" width="26.7" height="29.9" fill="#2E6E7A" rx="1"><title>2021 核心：14</title></rect><rect x="339.7" y="119.0" width="26.7" height="47.0" fill="#4E93A0" rx="1"><title>2021 边缘：22</title></rect><rect x="339.7" y="95.5" width="26.7" height="23.5" fill="#A9CDD3" rx="1"><title>2021 排除：11</title></rect><rect x="382.8" y="178.9" width="26.7" height="17.1" fill="#2E6E7A" rx="1"><title>2022 核心：8</title></rect><rect x="382.8" y="129.7" width="26.7" height="49.2" fill="#4E93A0" rx="1"><title>2022 边缘：23</title></rect><rect x="382.8" y="108.3" width="26.7" height="21.4" fill="#A9CDD3" rx="1"><title>2022 排除：10</title></rect><text x="396.2" y="214" text-anchor="middle" class="vk">22</text><rect x="425.9" y="178.9" width="26.7" height="17.1" fill="#2E6E7A" rx="1"><title>2023 核心：8</title></rect><rect x="425.9" y="136.1" width="26.7" height="42.8" fill="#4E93A0" rx="1"><title>2023 边缘：20</title></rect><rect x="425.9" y="119.0" width="26.7" height="17.1" fill="#A9CDD3" rx="1"><title>2023 排除：8</title></rect><rect x="469.0" y="172.5" width="26.7" height="23.5" fill="#2E6E7A" rx="1"><title>2024 核心：11</title></rect><rect x="469.0" y="119.0" width="26.7" height="53.4" fill="#4E93A0" rx="1"><title>2024 边缘：25</title></rect><rect x="469.0" y="114.8" width="26.7" height="4.3" fill="#A9CDD3" rx="1"><title>2024 排除：2</title></rect><text x="482.3" y="214" text-anchor="middle" class="vk">24</text><rect x="512.0" y="153.2" width="26.7" height="42.8" fill="#2E6E7A" rx="1"><title>2025 核心：20</title></rect><rect x="512.0" y="108.3" width="26.7" height="44.9" fill="#4E93A0" rx="1"><title>2025 边缘：21</title></rect><rect x="512.0" y="87.0" width="26.7" height="21.4" fill="#A9CDD3" rx="1"><title>2025 排除：10</title></rect><rect x="555.1" y="72.0" width="26.7" height="124.0" fill="#2E6E7A" rx="1"><title>2026 核心：58</title></rect><rect x="555.1" y="37.8" width="26.7" height="34.2" fill="#4E93A0" rx="1"><title>2026 边缘：16</title></rect><rect x="555.1" y="10.0" width="26.7" height="27.8" fill="#A9CDD3" rx="1"><title>2026 排除：13</title></rect><text x="568.5" y="214" text-anchor="middle" class="vk">26</text></svg><div class="viz-lg"><span class="lg"><i style="background:#2E6E7A"></i>核心</span><span class="lg"><i style="background:#4E93A0"></i>边缘</span><span class="lg"><i style="background:#A9CDD3"></i>排除</span></div></div>
+<div class="viz-card "><div class="viz-h"><b>主题分布面积图</b><span>Top18 主题标签</span></div><svg viewBox="0 0 620 250" class="viz" role="img"><rect x="0.0" y="0.0" width="264.6" height="75.6" fill="#0072B2" opacity="0.78" rx="6"><title>青年科学家：67</title></rect><text x="6.0" y="16.0" class="tk">青年科学家</text><text x="6.0" y="32.0" class="tv">67</text><rect x="264.6" y="0.0" width="181.7" height="75.6" fill="#0072B2" opacity="0.62" rx="6"><title>ASPIRE：46</title></rect><text x="270.6" y="16.0" class="tk">ASPIRE</text><text x="270.6" y="32.0" class="tv">46</text><rect x="446.2" y="0.0" width="173.8" height="75.6" fill="#0072B2" opacity="0.61" rx="6"><title>能力建设：44</title></rect><text x="452.2" y="16.0" class="tk">能力建设</text><text x="452.2" y="32.0" class="tv">44</text><rect x="0.0" y="75.6" width="61.7" height="174.4" fill="#56B4E9" opacity="0.55" rx="6"><title>人工智能：36</title></rect><text x="6.0" y="91.6" class="tk">人工智能</text><text x="6.0" y="107.6" class="tv">36</text><rect x="61.7" y="75.6" width="193.7" height="52.4" fill="#0072B2" opacity="0.53" rx="6"><title>数字经济：34</title></rect><text x="67.7" y="91.6" class="tk">数字经济</text><text x="67.7" y="107.6" class="tv">34</text><rect x="255.4" y="75.6" width="188.0" height="52.4" fill="#0072B2" opacity="0.53" rx="6"><title>包容性增长：33</title></rect><text x="261.4" y="91.6" class="tk">包容性增长</text><text x="261.4" y="107.6" class="tv">33</text><rect x="443.4" y="75.6" width="176.6" height="52.4" fill="#0072B2" opacity="0.51" rx="6"><title>青年学者：31</title></rect><text x="449.4" y="91.6" class="tk">青年学者</text><text x="449.4" y="107.6" class="tv">31</text><rect x="61.7" y="128.0" width="66.1" height="122.0" fill="#56B4E9" opacity="0.48" rx="6"><title>科技创新：27</title></rect><text x="67.7" y="144.0" class="tk">科技创新</text><text x="67.7" y="160.0" class="tv">27</text><rect x="127.8" y="128.0" width="173.7" height="41.3" fill="#0072B2" opacity="0.46" rx="6"><title>政策建议：24</title></rect><text x="133.8" y="144.0" class="tk">政策建议</text><text x="133.8" y="160.0" class="tv">24</text><rect x="301.5" y="128.0" width="159.2" height="41.3" fill="#0072B2" opacity="0.44" rx="6"><title>区域经济一体化：22</title></rect><text x="307.5" y="144.0" class="tk">区域经济一体化</text><text x="307.5" y="160.0" class="tv">22</text><rect x="460.8" y="128.0" width="159.2" height="41.3" fill="#0072B2" opacity="0.44" rx="6"><title>可持续未来：22</title></rect><text x="466.8" y="144.0" class="tk">可持续未来</text><text x="466.8" y="160.0" class="tv">22</text><rect x="127.8" y="169.3" width="77.7" height="80.7" fill="#56B4E9" opacity="0.44" rx="6"><title>区域合作：21</title></rect><text x="133.8" y="185.3" class="tk">区域合作</text><text x="133.8" y="201.3" class="tv">21</text><rect x="205.5" y="169.3" width="140.5" height="42.5" fill="#0072B2" opacity="0.43" rx="6"><title>数字鸿沟：20</title></rect><text x="211.5" y="185.3" class="tk">数字鸿沟</text><text x="211.5" y="201.3" class="tv">20</text><rect x="346.0" y="169.3" width="140.5" height="42.5" fill="#0072B2" opacity="0.43" rx="6"><title>中小企业：20</title></rect><text x="352.0" y="185.3" class="tk">中小企业</text><text x="352.0" y="201.3" class="tv">20</text><rect x="486.5" y="169.3" width="133.5" height="42.5" fill="#0072B2" opacity="0.42" rx="6"><title>包容性：19</title></rect><text x="492.5" y="185.3" class="tk">包容性</text><text x="492.5" y="201.3" class="tv">19</text><rect x="205.5" y="211.8" width="140.8" height="38.2" fill="#56B4E9" opacity="0.41" rx="6"><title>可持续发展：18</title></rect><text x="211.5" y="227.8" class="tk">可持续发展</text><text x="211.5" y="243.8" class="tv">18</text><rect x="346.3" y="211.8" width="140.8" height="38.2" fill="#0072B2" opacity="0.41" rx="6"><title>APEC科学奖：18</title></rect><text x="352.3" y="227.8" class="tk">APEC科学奖</text><text x="352.3" y="243.8" class="tv">18</text><rect x="487.0" y="211.8" width="133.0" height="38.2" fill="#0072B2" opacity="0.41" rx="6"><title>ASPIRE奖：17</title></rect><text x="493.0" y="227.8" class="tk">ASPIRE奖</text><text x="493.0" y="243.8" class="tv">17</text></svg></div>
+</div>
+</div>
+<div class="viz-block" data-block="cases"><p class="viz-note">59 个案例 / 123 篇报道，按机制、报道等级、发布者与年份拆分。</p>
+<div class="viz-grid">
+<div class="viz-card "><div class="viz-h"><b>案例状态</b><span>核心 / 延伸</span></div><div class="viz-donut"><svg viewBox="0 0 190 190" class="viz" role="img"><path d="M 95.00 12.00 A 83.00 83.00 0 1 1 49.12 164.17" fill="none" stroke="#0072B2" stroke-width="24"><title>核心：35个案例（59.3%）</title></path><path d="M 49.12 164.17 A 83.00 83.00 0 0 1 95.00 12.00" fill="none" stroke="#009E73" stroke-width="24"><title>延伸：24个案例（40.7%）</title></path><text x="95.0" y="97.0" text-anchor="middle" class="dn">59</text><text x="95.0" y="115.0" text-anchor="middle" class="dl">个案例</text></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>核心 <b>35</b></span><span class="lg"><i style="background:#009E73"></i>延伸 <b>24</b></span></div></div></div>
+<div class="viz-card "><div class="viz-h"><b>机制 Top8</b><span>点击跳到该机制列表</span></div><svg viewBox="0 0 600 288" class="viz" role="img"><rect x="200" y="0" width="344" height="20" rx="10" fill="#0B4F6C" class="bar" data-go="cases-cat|ASPIRE青年科学家奖" style="cursor:pointer"><title>ASPIRE青年科学家奖：15</title></rect><rect x="200" y="36" width="229" height="20" rx="10" fill="#16607A" class="bar" data-go="cases-cat|MODEL APEC" style="cursor:pointer"><title>MODEL APEC：10</title></rect><rect x="200" y="72" width="137" height="20" rx="10" fill="#24718A" class="bar" data-go="cases-cat|APEC App Challenge" style="cursor:pointer"><title>APEC App Challenge：6</title></rect><rect x="200" y="108" width="114" height="20" rx="10" fill="#35829A" class="bar" data-go="cases-cat|数字繁荣奖" style="cursor:pointer"><title>数字繁荣奖：5</title></rect><rect x="200" y="144" width="68" height="20" rx="10" fill="#4A94A9" class="bar" data-go="cases-cat|未来之声" style="cursor:pointer"><title>未来之声：3</title></rect><rect x="200" y="180" width="45" height="20" rx="10" fill="#63A6B8" class="bar" data-go="cases-cat|APEC青年科学节" style="cursor:pointer"><title>APEC青年科学节：2</title></rect><rect x="200" y="216" width="45" height="20" rx="10" fill="#7FB9C8" class="bar" data-go="cases-cat|APEC BCG 奖" style="cursor:pointer"><title>APEC BCG 奖：2</title></rect><rect x="200" y="252" width="22" height="20" rx="10" fill="#9BCBD6" class="bar" data-go="cases-cat|青年科学与媒体采访" style="cursor:pointer"><title>青年科学与媒体采访：1</title></rect><text x="552" y="17" class="vv">15</text><text x="0" y="17" class="vk">ASPIRE青年科学家奖</text><text x="437" y="53" class="vv">10</text><text x="0" y="53" class="vk">MODEL APEC</text><text x="345" y="89" class="vv">6</text><text x="0" y="89" class="vk">APEC App Challenge</text><text x="322" y="125" class="vv">5</text><text x="0" y="125" class="vk">数字繁荣奖</text><text x="276" y="161" class="vv">3</text><text x="0" y="161" class="vk">未来之声</text><text x="253" y="197" class="vv">2</text><text x="0" y="197" class="vk">APEC青年科学节</text><text x="253" y="233" class="vv">2</text><text x="0" y="233" class="vk">APEC BCG 奖</text><text x="230" y="269" class="vv">1</text><text x="0" y="269" class="vk">青年科学与媒体采访</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>发布者 Top8</b></div><svg viewBox="0 0 620 288" class="viz" role="img"><rect x="210" y="0" width="354" height="20" rx="10" fill="#0B4F6C"><title>APEC：64</title></rect><rect x="210" y="36" width="49" height="20" rx="10" fill="#16607A"><title>MODEL APEC：9</title></rect><rect x="210" y="72" width="22" height="20" rx="10" fill="#24718A"><title>前海国际事务研究院（机构官网，转自微信公众号“大湾区评论”）：4</title></rect><rect x="210" y="108" width="11" height="20" rx="10" fill="#35829A"><title>www.dutenews.com：2</title></rect><rect x="210" y="144" width="11" height="20" rx="10" fill="#4A94A9"><title>微信公众号「MODEL APEC」（原创）：2</title></rect><rect x="210" y="180" width="11" height="20" rx="10" fill="#63A6B8"><title>微信公众号「MODEL APEC」：2</title></rect><rect x="210" y="216" width="11" height="20" rx="10" fill="#7FB9C8"><title>宣言正文：2</title></rect><rect x="210" y="252" width="5" height="20" rx="10" fill="#9BCBD6"><title>公众号CGTN：1</title></rect><text x="572" y="17" class="vv">64</text><text x="0" y="17" class="vk">APEC</text><text x="267" y="53" class="vv">9</text><text x="0" y="53" class="vk">MODEL APEC</text><text x="240" y="89" class="vv">4</text><text x="0" y="89" class="vk">前海国际事务研究院（机构官网，转自微信…</text><text x="229" y="125" class="vv">2</text><text x="0" y="125" class="vk">www.dutenews.com</text><text x="229" y="161" class="vv">2</text><text x="0" y="161" class="vk">微信公众号「MODEL APEC」（原…</text><text x="229" y="197" class="vv">2</text><text x="0" y="197" class="vk">微信公众号「MODEL APEC」</text><text x="229" y="233" class="vv">2</text><text x="0" y="233" class="vk">宣言正文</text><text x="223" y="269" class="vv">1</text><text x="0" y="269" class="vk">公众号CGTN</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>精选报道年度</b><span>2001–2026</span></div><svg viewBox="0 0 600 190" class="viz" role="img"><line x1="34" y1="164.0" x2="588" y2="164.0" stroke="#E9EFF1"/><text x="0" y="168.0" class="vv">0</text><line x1="34" y1="114.0" x2="588" y2="114.0" stroke="#E9EFF1"/><text x="0" y="118.0" class="vv">9</text><line x1="34" y1="64.0" x2="588" y2="64.0" stroke="#E9EFF1"/><text x="0" y="68.0" class="vv">18</text><line x1="34" y1="14.0" x2="588" y2="14.0" stroke="#E9EFF1"/><text x="0" y="18.0" class="vv">27</text><text x="34.0" y="184" text-anchor="start" class="vk">2004</text><text x="84.4" y="184" text-anchor="middle" class="vk">2006</text><text x="134.7" y="184" text-anchor="middle" class="vk">2008</text><text x="185.1" y="184" text-anchor="middle" class="vk">2010</text><text x="235.5" y="184" text-anchor="middle" class="vk">2012</text><text x="285.8" y="184" text-anchor="middle" class="vk">2014</text><text x="336.2" y="184" text-anchor="middle" class="vk">2016</text><text x="386.5" y="184" text-anchor="middle" class="vk">2018</text><text x="436.9" y="184" text-anchor="middle" class="vk">2020</text><text x="487.3" y="184" text-anchor="middle" class="vk">2022</text><text x="537.6" y="184" text-anchor="middle" class="vk">2024</text><text x="588.0" y="184" text-anchor="end" class="vk">2026</text><polyline points="34.0,141.8 59.2,164.0 84.4,164.0 109.5,164.0 134.7,158.4 159.9,164.0 185.1,164.0 210.3,141.8 235.5,152.9 260.6,147.3 285.8,141.8 311.0,141.8 336.2,147.3 361.4,136.2 386.5,136.2 411.7,141.8 436.9,141.8 462.1,114.0 487.3,130.7 512.5,125.1 537.6,152.9 562.8,136.2 588.0,14.0" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-linejoin="round"/><circle cx="34.0" cy="141.8" r="3" fill="#0072B2"><title>2004 精选报道数：4</title></circle><circle cx="134.7" cy="158.4" r="3" fill="#0072B2"><title>2008 精选报道数：1</title></circle><circle cx="210.3" cy="141.8" r="3" fill="#0072B2"><title>2011 精选报道数：4</title></circle><circle cx="235.5" cy="152.9" r="3" fill="#0072B2"><title>2012 精选报道数：2</title></circle><circle cx="260.6" cy="147.3" r="3" fill="#0072B2"><title>2013 精选报道数：3</title></circle><circle cx="285.8" cy="141.8" r="3" fill="#0072B2"><title>2014 精选报道数：4</title></circle><circle cx="311.0" cy="141.8" r="3" fill="#0072B2"><title>2015 精选报道数：4</title></circle><circle cx="336.2" cy="147.3" r="3" fill="#0072B2"><title>2016 精选报道数：3</title></circle><circle cx="361.4" cy="136.2" r="3" fill="#0072B2"><title>2017 精选报道数：5</title></circle><circle cx="386.5" cy="136.2" r="3" fill="#0072B2"><title>2018 精选报道数：5</title></circle><circle cx="411.7" cy="141.8" r="3" fill="#0072B2"><title>2019 精选报道数：4</title></circle><circle cx="436.9" cy="141.8" r="3" fill="#0072B2"><title>2020 精选报道数：4</title></circle><circle cx="462.1" cy="114.0" r="3" fill="#0072B2"><title>2021 精选报道数：9</title></circle><circle cx="487.3" cy="130.7" r="3" fill="#0072B2"><title>2022 精选报道数：6</title></circle><circle cx="512.5" cy="125.1" r="3" fill="#0072B2"><title>2023 精选报道数：7</title></circle><circle cx="537.6" cy="152.9" r="3" fill="#0072B2"><title>2024 精选报道数：2</title></circle><circle cx="562.8" cy="136.2" r="3" fill="#0072B2"><title>2025 精选报道数：5</title></circle><circle cx="588.0" cy="14.0" r="3" fill="#0072B2"><title>2026 精选报道数：27</title></circle></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>精选报道数</span></div></div>
+<div class="viz-card "><div class="viz-h"><b>机制 × 年份热力</b><span>2012–2026，颜色越深越多</span></div><svg viewBox="0 0 670 174" class="viz" role="img"><text x="167" y="12" text-anchor="middle" class="vk">2012</text><text x="201" y="12" text-anchor="middle" class="vk">2013</text><text x="235" y="12" text-anchor="middle" class="vk">2014</text><text x="269" y="12" text-anchor="middle" class="vk">2015</text><text x="303" y="12" text-anchor="middle" class="vk">2016</text><text x="337" y="12" text-anchor="middle" class="vk">2017</text><text x="371" y="12" text-anchor="middle" class="vk">2018</text><text x="405" y="12" text-anchor="middle" class="vk">2019</text><text x="439" y="12" text-anchor="middle" class="vk">2020</text><text x="473" y="12" text-anchor="middle" class="vk">2021</text><text x="507" y="12" text-anchor="middle" class="vk">2022</text><text x="541" y="12" text-anchor="middle" class="vk">2023</text><text x="575" y="12" text-anchor="middle" class="vk">2024</text><text x="609" y="12" text-anchor="middle" class="vk">2025</text><text x="643" y="12" text-anchor="middle" class="vk">2026</text><text x="0" y="39" class="vk">ASPIRE青年科学家奖</text><rect x="152" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.44)"><title>ASPIRE青年科学家奖 2012：2</title></rect><text x="167" y="39" text-anchor="middle" class="hv">2</text><rect x="186" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2013：3</title></rect><text x="201" y="39" text-anchor="middle" class="hv">3</text><rect x="220" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2014：3</title></rect><text x="235" y="39" text-anchor="middle" class="hv">3</text><rect x="254" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2015：3</title></rect><text x="269" y="39" text-anchor="middle" class="hv">3</text><rect x="288" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2016：3</title></rect><text x="303" y="39" text-anchor="middle" class="hv">3</text><rect x="322" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>ASPIRE青年科学家奖 2017：1</title></rect><text x="337" y="39" text-anchor="middle" class="hv">1</text><rect x="356" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2018：3</title></rect><text x="371" y="39" text-anchor="middle" class="hv">3</text><rect x="390" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2019：3</title></rect><text x="405" y="39" text-anchor="middle" class="hv">3</text><rect x="424" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2020：3</title></rect><text x="439" y="39" text-anchor="middle" class="hv">3</text><rect x="458" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.95)"><title>ASPIRE青年科学家奖 2021：5</title></rect><text x="473" y="39" text-anchor="middle" class="hv">5</text><rect x="492" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2022：3</title></rect><text x="507" y="39" text-anchor="middle" class="hv">3</text><rect x="526" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.61)"><title>ASPIRE青年科学家奖 2023：3</title></rect><text x="541" y="39" text-anchor="middle" class="hv">3</text><rect x="560" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>ASPIRE青年科学家奖 2024：0</title></rect><rect x="594" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>ASPIRE青年科学家奖 2025：1</title></rect><text x="609" y="39" text-anchor="middle" class="hv">1</text><rect x="628" y="24" width="30" height="22" rx="4" fill="rgba(46,110,122,0.44)"><title>ASPIRE青年科学家奖 2026：2</title></rect><text x="643" y="39" text-anchor="middle" class="hv">2</text><text x="0" y="63" class="vk">MODEL APEC</text><rect x="152" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2012：0</title></rect><rect x="186" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2013：0</title></rect><rect x="220" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>MODEL APEC 2014：1</title></rect><text x="235" y="63" text-anchor="middle" class="hv">1</text><rect x="254" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2015：0</title></rect><rect x="288" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2016：0</title></rect><rect x="322" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2017：0</title></rect><rect x="356" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2018：0</title></rect><rect x="390" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2019：0</title></rect><rect x="424" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2020：0</title></rect><rect x="458" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2021：0</title></rect><rect x="492" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2022：0</title></rect><rect x="526" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2023：0</title></rect><rect x="560" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2024：0</title></rect><rect x="594" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>MODEL APEC 2025：0</title></rect><rect x="628" y="48" width="30" height="22" rx="4" fill="rgba(46,110,122,0.78)"><title>MODEL APEC 2026：4</title></rect><text x="643" y="63" text-anchor="middle" class="hv">4</text><text x="0" y="87" class="vk">APEC App Challen…</text><rect x="152" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2012：0</title></rect><rect x="186" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2013：0</title></rect><rect x="220" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2014：0</title></rect><rect x="254" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2015：0</title></rect><rect x="288" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2016：0</title></rect><rect x="322" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.44)"><title>APEC App Challenge 2017：2</title></rect><text x="337" y="87" text-anchor="middle" class="hv">2</text><rect x="356" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2018：0</title></rect><rect x="390" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>APEC App Challenge 2019：1</title></rect><text x="405" y="87" text-anchor="middle" class="hv">1</text><rect x="424" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>APEC App Challenge 2020：1</title></rect><text x="439" y="87" text-anchor="middle" class="hv">1</text><rect x="458" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>APEC App Challenge 2021：1</title></rect><text x="473" y="87" text-anchor="middle" class="hv">1</text><rect x="492" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>APEC App Challenge 2022：1</title></rect><text x="507" y="87" text-anchor="middle" class="hv">1</text><rect x="526" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>APEC App Challenge 2023：1</title></rect><text x="541" y="87" text-anchor="middle" class="hv">1</text><rect x="560" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2024：0</title></rect><rect x="594" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2025：0</title></rect><rect x="628" y="72" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC App Challenge 2026：0</title></rect><text x="0" y="111" class="vk">数字繁荣奖</text><rect x="152" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2012：0</title></rect><rect x="186" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2013：0</title></rect><rect x="220" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2014：0</title></rect><rect x="254" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2015：0</title></rect><rect x="288" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2016：0</title></rect><rect x="322" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.44)"><title>数字繁荣奖 2017：2</title></rect><text x="337" y="111" text-anchor="middle" class="hv">2</text><rect x="356" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>数字繁荣奖 2018：1</title></rect><text x="371" y="111" text-anchor="middle" class="hv">1</text><rect x="390" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2019：0</title></rect><rect x="424" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2020：0</title></rect><rect x="458" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>数字繁荣奖 2021：1</title></rect><text x="473" y="111" text-anchor="middle" class="hv">1</text><rect x="492" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>数字繁荣奖 2022：1</title></rect><text x="507" y="111" text-anchor="middle" class="hv">1</text><rect x="526" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.44)"><title>数字繁荣奖 2023：2</title></rect><text x="541" y="111" text-anchor="middle" class="hv">2</text><rect x="560" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2024：0</title></rect><rect x="594" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2025：0</title></rect><rect x="628" y="96" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>数字繁荣奖 2026：0</title></rect><text x="0" y="135" class="vk">未来之声</text><rect x="152" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2012：0</title></rect><rect x="186" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2013：0</title></rect><rect x="220" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2014：0</title></rect><rect x="254" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2015：0</title></rect><rect x="288" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2016：0</title></rect><rect x="322" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2017：0</title></rect><rect x="356" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>未来之声 2018：1</title></rect><text x="371" y="135" text-anchor="middle" class="hv">1</text><rect x="390" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2019：0</title></rect><rect x="424" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2020：0</title></rect><rect x="458" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.44)"><title>未来之声 2021：2</title></rect><text x="473" y="135" text-anchor="middle" class="hv">2</text><rect x="492" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.27)"><title>未来之声 2022：1</title></rect><text x="507" y="135" text-anchor="middle" class="hv">1</text><rect x="526" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2023：0</title></rect><rect x="560" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2024：0</title></rect><rect x="594" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2025：0</title></rect><rect x="628" y="120" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>未来之声 2026：0</title></rect><text x="0" y="159" class="vk">APEC青年科学节</text><rect x="152" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2012：0</title></rect><rect x="186" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2013：0</title></rect><rect x="220" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2014：0</title></rect><rect x="254" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2015：0</title></rect><rect x="288" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2016：0</title></rect><rect x="322" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2017：0</title></rect><rect x="356" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2018：0</title></rect><rect x="390" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2019：0</title></rect><rect x="424" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2020：0</title></rect><rect x="458" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2021：0</title></rect><rect x="492" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2022：0</title></rect><rect x="526" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2023：0</title></rect><rect x="560" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2024：0</title></rect><rect x="594" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2025：0</title></rect><rect x="628" y="144" width="30" height="22" rx="4" fill="rgba(46,110,122,0.10)"><title>APEC青年科学节 2026：0</title></rect></svg></div>
+<div class="viz-card "><div class="viz-h"><b>年度 × 等级</b><span>2014–2026 堆叠</span></div><svg viewBox="0 0 600 220" class="viz" role="img"><line x1="30" y1="196.0" x2="590" y2="196.0" stroke="#E9EFF1"/><text x="0" y="200.0" class="vv">0</text><line x1="30" y1="134.0" x2="590" y2="134.0" stroke="#E9EFF1"/><text x="0" y="138.0" class="vv">9</text><line x1="30" y1="72.0" x2="590" y2="72.0" stroke="#E9EFF1"/><text x="0" y="76.0" class="vv">18</text><line x1="30" y1="10.0" x2="590" y2="10.0" stroke="#E9EFF1"/><text x="0" y="14.0" class="vv">27</text><rect x="38.2" y="168.4" width="26.7" height="27.6" fill="#2E6E7A" rx="1"><title>2014 A：4</title></rect><text x="51.5" y="214" text-anchor="middle" class="vk">14</text><rect x="81.3" y="168.4" width="26.7" height="27.6" fill="#2E6E7A" rx="1"><title>2015 A：4</title></rect><rect x="124.3" y="175.3" width="26.7" height="20.7" fill="#2E6E7A" rx="1"><title>2016 A：3</title></rect><text x="137.7" y="214" text-anchor="middle" class="vk">16</text><rect x="167.4" y="161.6" width="26.7" height="34.4" fill="#2E6E7A" rx="1"><title>2017 A：5</title></rect><rect x="210.5" y="161.6" width="26.7" height="34.4" fill="#2E6E7A" rx="1"><title>2018 A：5</title></rect><text x="223.8" y="214" text-anchor="middle" class="vk">18</text><rect x="253.6" y="168.4" width="26.7" height="27.6" fill="#2E6E7A" rx="1"><title>2019 A：4</title></rect><rect x="296.6" y="168.4" width="26.7" height="27.6" fill="#2E6E7A" rx="1"><title>2020 A：4</title></rect><text x="310.0" y="214" text-anchor="middle" class="vk">20</text><rect x="339.7" y="147.8" width="26.7" height="48.2" fill="#2E6E7A" rx="1"><title>2021 A：7</title></rect><rect x="339.7" y="134.0" width="26.7" height="13.8" fill="#E08A4A" rx="1"><title>2021 C：2</title></rect><rect x="382.8" y="154.7" width="26.7" height="41.3" fill="#2E6E7A" rx="1"><title>2022 A：6</title></rect><text x="396.2" y="214" text-anchor="middle" class="vk">22</text><rect x="425.9" y="147.8" width="26.7" height="48.2" fill="#2E6E7A" rx="1"><title>2023 A：7</title></rect><rect x="469.0" y="182.2" width="26.7" height="13.8" fill="#2E6E7A" rx="1"><title>2024 A：2</title></rect><text x="482.3" y="214" text-anchor="middle" class="vk">24</text><rect x="512.0" y="189.1" width="26.7" height="6.9" fill="#2E6E7A" rx="1"><title>2025 A：1</title></rect><rect x="512.0" y="175.3" width="26.7" height="13.8" fill="#7FB3BC" rx="1"><title>2025 B：2</title></rect><rect x="512.0" y="161.6" width="26.7" height="13.8" fill="#E08A4A" rx="1"><title>2025 C：2</title></rect><rect x="555.1" y="175.3" width="26.7" height="20.7" fill="#2E6E7A" rx="1"><title>2026 A：3</title></rect><rect x="555.1" y="134.0" width="26.7" height="41.3" fill="#7FB3BC" rx="1"><title>2026 B：6</title></rect><rect x="555.1" y="65.1" width="26.7" height="68.9" fill="#E08A4A" rx="1"><title>2026 C：10</title></rect><rect x="555.1" y="10.0" width="26.7" height="55.1" fill="#C9D3D8" rx="1"><title>2026 未标级：8</title></rect><text x="568.5" y="214" text-anchor="middle" class="vk">26</text></svg><div class="viz-lg"><span class="lg"><i style="background:#2E6E7A"></i>A</span><span class="lg"><i style="background:#7FB3BC"></i>B</span><span class="lg"><i style="background:#E08A4A"></i>C</span><span class="lg"><i style="background:#C9D3D8"></i>未标级</span></div></div>
+</div>
+</div>
+<div class="viz-block" data-block="projects"><p class="viz-note">445 条记录 → 414 个项目实体 → 288 条有效状态 → 122 条有青年原句 → 44 条严格符合。</p>
+<div class="viz-grid">
+<div class="viz-card "><div class="viz-h"><b>官方状态</b><span>按 445 条记录（含同名多记录）</span></div><svg viewBox="0 0 560 252" class="viz" role="img"><rect x="150" y="0" width="354" height="20" rx="10" fill="#0072B2"><title>已完成：217</title></rect><rect x="150" y="36" width="101" height="20" rx="10" fill="#56B4E9"><title>实施中：62</title></rect><rect x="150" y="72" width="14" height="20" rx="10" fill="#009E73"><title>原则批准：9</title></rect><rect x="150" y="108" width="220" height="20" rx="10" fill="#D55E00"><title>未获原则批准：135</title></rect><rect x="150" y="144" width="32" height="20" rx="10" fill="#9AA5AD"><title>撤回：20</title></rect><rect x="150" y="180" width="2" height="20" rx="10" fill="#CC79A7"><title>批准撤销：1</title></rect><rect x="150" y="216" width="2" height="20" rx="10" fill="#C9D3D8"><title>状态未标：1</title></rect><text x="512" y="17" class="vv">217</text><text x="0" y="17" class="vk">已完成</text><text x="259" y="53" class="vv">62</text><text x="0" y="53" class="vk">实施中</text><text x="172" y="89" class="vv">9</text><text x="0" y="89" class="vk">原则批准</text><text x="378" y="125" class="vv">135</text><text x="0" y="125" class="vk">未获原则批准</text><text x="190" y="161" class="vv">20</text><text x="0" y="161" class="vk">撤回</text><text x="160" y="197" class="vv">1</text><text x="0" y="197" class="vk">批准撤销</text><text x="160" y="233" class="vv">1</text><text x="0" y="233" class="vk">状态未标</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>主题 Top10</b></div><svg viewBox="0 0 560 360" class="viz" role="img"><rect x="150" y="0" width="354" height="20" rx="10" fill="#0B4F6C"><title>女性参与：225</title></rect><rect x="150" y="36" width="210" height="20" rx="10" fill="#16607A"><title>教育/培训：134</title></rect><rect x="150" y="72" width="141" height="20" rx="10" fill="#24718A"><title>青年发展：90</title></rect><rect x="150" y="108" width="140" height="20" rx="10" fill="#35829A"><title>能力培育/技能：89</title></rect><rect x="150" y="144" width="110" height="20" rx="10" fill="#4A94A9"><title>数字经济：70</title></rect><rect x="150" y="180" width="106" height="20" rx="10" fill="#63A6B8"><title>创业/企业家：68</title></rect><rect x="150" y="216" width="103" height="20" rx="10" fill="#7FB9C8"><title>可持续发展：66</title></rect><rect x="150" y="252" width="72" height="20" rx="10" fill="#9BCBD6"><title>创新：46</title></rect><rect x="150" y="288" width="67" height="20" rx="10" fill="#B7DBE3"><title>区域合作：43</title></rect><rect x="150" y="324" width="61" height="20" rx="10" fill="#D2E9EE"><title>高等教育：39</title></rect><text x="512" y="17" class="vv">225</text><text x="0" y="17" class="vk">女性参与</text><text x="368" y="53" class="vv">134</text><text x="0" y="53" class="vk">教育/培训</text><text x="299" y="89" class="vv">90</text><text x="0" y="89" class="vk">青年发展</text><text x="298" y="125" class="vv">89</text><text x="0" y="125" class="vk">能力培育/技能</text><text x="268" y="161" class="vv">70</text><text x="0" y="161" class="vk">数字经济</text><text x="264" y="197" class="vv">68</text><text x="0" y="197" class="vk">创业/企业家</text><text x="261" y="233" class="vv">66</text><text x="0" y="233" class="vk">可持续发展</text><text x="230" y="269" class="vv">46</text><text x="0" y="269" class="vk">创新</text><text x="225" y="305" class="vv">43</text><text x="0" y="305" class="vk">区域合作</text><text x="219" y="341" class="vv">39</text><text x="0" y="341" class="vk">高等教育</text></svg></div>
+<div class="viz-card "><div class="viz-h"><b>年度分布</b><span>2006–2026｜按 445 条记录</span></div><svg viewBox="0 0 600 190" class="viz" role="img"><line x1="34" y1="164.0" x2="588" y2="164.0" stroke="#E9EFF1"/><text x="0" y="168.0" class="vv">0</text><line x1="34" y1="114.0" x2="588" y2="114.0" stroke="#E9EFF1"/><text x="0" y="118.0" class="vv">18</text><line x1="34" y1="64.0" x2="588" y2="64.0" stroke="#E9EFF1"/><text x="0" y="68.0" class="vv">35</text><line x1="34" y1="14.0" x2="588" y2="14.0" stroke="#E9EFF1"/><text x="0" y="18.0" class="vv">53</text><text x="34.0" y="184" text-anchor="start" class="vk">2006</text><text x="89.4" y="184" text-anchor="middle" class="vk">2008</text><text x="144.8" y="184" text-anchor="middle" class="vk">2010</text><text x="200.2" y="184" text-anchor="middle" class="vk">2012</text><text x="255.6" y="184" text-anchor="middle" class="vk">2014</text><text x="311.0" y="184" text-anchor="middle" class="vk">2016</text><text x="366.4" y="184" text-anchor="middle" class="vk">2018</text><text x="421.8" y="184" text-anchor="middle" class="vk">2020</text><text x="477.2" y="184" text-anchor="middle" class="vk">2022</text><text x="532.6" y="184" text-anchor="middle" class="vk">2024</text><text x="588.0" y="184" text-anchor="end" class="vk">2026</text><polyline points="34.0,147.0 61.7,161.2 89.4,149.8 117.1,144.2 144.8,127.2 172.5,138.5 200.2,149.8 227.9,124.4 255.6,115.9 283.3,127.2 311.0,118.7 338.7,76.3 366.4,64.9 394.1,14.0 421.8,73.4 449.5,104.6 477.2,87.6 504.9,62.1 532.6,73.4 560.3,81.9 588.0,42.3" fill="none" stroke="#0072B2" stroke-width="2.2" stroke-linejoin="round"/><circle cx="34.0" cy="147.0" r="3" fill="#0072B2"><title>2006 项目记录数：6</title></circle><circle cx="61.7" cy="161.2" r="3" fill="#0072B2"><title>2007 项目记录数：1</title></circle><circle cx="89.4" cy="149.8" r="3" fill="#0072B2"><title>2008 项目记录数：5</title></circle><circle cx="117.1" cy="144.2" r="3" fill="#0072B2"><title>2009 项目记录数：7</title></circle><circle cx="144.8" cy="127.2" r="3" fill="#0072B2"><title>2010 项目记录数：13</title></circle><circle cx="172.5" cy="138.5" r="3" fill="#0072B2"><title>2011 项目记录数：9</title></circle><circle cx="200.2" cy="149.8" r="3" fill="#0072B2"><title>2012 项目记录数：5</title></circle><circle cx="227.9" cy="124.4" r="3" fill="#0072B2"><title>2013 项目记录数：14</title></circle><circle cx="255.6" cy="115.9" r="3" fill="#0072B2"><title>2014 项目记录数：17</title></circle><circle cx="283.3" cy="127.2" r="3" fill="#0072B2"><title>2015 项目记录数：13</title></circle><circle cx="311.0" cy="118.7" r="3" fill="#0072B2"><title>2016 项目记录数：16</title></circle><circle cx="338.7" cy="76.3" r="3" fill="#0072B2"><title>2017 项目记录数：31</title></circle><circle cx="366.4" cy="64.9" r="3" fill="#0072B2"><title>2018 项目记录数：35</title></circle><circle cx="394.1" cy="14.0" r="3" fill="#0072B2"><title>2019 项目记录数：53</title></circle><circle cx="421.8" cy="73.4" r="3" fill="#0072B2"><title>2020 项目记录数：32</title></circle><circle cx="449.5" cy="104.6" r="3" fill="#0072B2"><title>2021 项目记录数：21</title></circle><circle cx="477.2" cy="87.6" r="3" fill="#0072B2"><title>2022 项目记录数：27</title></circle><circle cx="504.9" cy="62.1" r="3" fill="#0072B2"><title>2023 项目记录数：36</title></circle><circle cx="532.6" cy="73.4" r="3" fill="#0072B2"><title>2024 项目记录数：32</title></circle><circle cx="560.3" cy="81.9" r="3" fill="#0072B2"><title>2025 项目记录数：29</title></circle><circle cx="588.0" cy="42.3" r="3" fill="#0072B2"><title>2026 项目记录数：43</title></circle></svg><div class="viz-lg"><span class="lg"><i style="background:#0072B2"></i>项目记录数</span></div></div>
+<div class="viz-card "><div class="viz-h"><b>从 445 到 44：筛选漏斗</b><span>每级标注剔除了什么</span></div><svg viewBox="0 0 600 276" class="viz" role="img"><text x="0" y="24" class="fk">445 条项目记录</text><rect x="166" y="6" width="372.0" height="22" rx="6" fill="#0072B2" opacity="0.85"><title>445 条项目记录：445</title></rect><text x="600" y="23" text-anchor="end" class="fv">445</text><text x="0" y="78" class="fk">414 个项目实体</text><rect x="166" y="60" width="346.1" height="22" rx="6" fill="#009E73" opacity="0.85"><title>414 个项目实体：414</title></rect><text x="600" y="77" text-anchor="end" class="fv">414</text><text x="168" y="100" class="vn">合并 31 条同名</text><text x="0" y="132" class="fk">288 条有效状态</text><rect x="166" y="114" width="240.8" height="22" rx="6" fill="#D55E00" opacity="0.85"><title>288 条有效状态：288</title></rect><text x="600" y="131" text-anchor="end" class="fv">288</text><text x="168" y="154" class="vn">剔 157 条未批/撤回</text><text x="0" y="186" class="fk">122 条有青年原句</text><rect x="166" y="168" width="102.0" height="22" rx="6" fill="#CC79A7" opacity="0.85"><title>122 条有青年原句：122</title></rect><text x="600" y="185" text-anchor="end" class="fv">122</text><text x="0" y="240" class="fk">44 条严格符合</text><rect x="166" y="222" width="36.8" height="22" rx="6" fill="#56B4E9" opacity="0.85"><title>44 条严格符合：44</title></rect><text x="600" y="239" text-anchor="end" class="fv">44</text><text x="168" y="262" class="vn">剔 2 条背景项目</text></svg></div>
+</div>
+</div>
+</div><!--VIZ_END--></section>
+<section id="tab-about" hidden><div class="card" style="padding:18px 20px"><div id="about"></div></div></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<aside id="drawer"><div class="dh"><h2 id="dtitle"></h2><button id="dclose">×</button></div><div class="db" id="dbody"></div></aside>
+<script>
+var INIT_Q=location.search;
+var DATA=null,S={tab:"corpus",cq:"",cy:"",cc:"",cg:"",pq:"",pt:"",py:"",ps:"",strict:false,page:1,size:30};
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+function load(){var box=document.getElementById("loading");fetch("data.json").then(function(r){return r.json()}).then(function(d){DATA=d;init();if(box)box.remove()}).catch(function(e){if(box)box.textContent="数据加载失败，请刷新重试（"+e.message+"）"})}
+function init(){var cs=DATA.caseStats,ps=DATA.projStats;
+el("stats").innerHTML="<span><b>"+DATA.statsCorpus.n+"</b>报道全库</span><span><b>"+cs.cases+"</b>案例</span><span><b>"+cs.reports+"</b>报道</span><span><b>"+DATA.projStats.entityNorm+"</b>项目实体</span><span><b>"+DATA.projStats.strict44+"</b>严格符合</span><span><b>"+ps.withLocal+"</b>可看原件</span>";
+var ys={},ms={};DATA.cases.forEach(function(c){if(c.year)ys[c.year]=1;if(c.cat)ms[c.cat]=1});
+el("cy").innerHTML+="<option>"+Object.keys(ys).sort().reverse().join("</option><option>")+"</option>";
+el("cc").innerHTML+="<option>"+Object.keys(ms).sort().join("</option><option>")+"</option>";
+var tys={};DATA.projects.forEach(function(p){if(p.type)tys[p.type]=1});
+el("pt").innerHTML+="<option>"+Object.keys(tys).sort().join("</option><option>")+"</option>";
+var pys={};DATA.projects.forEach(function(p){if(p.year)pys[p.year]=1});
+el("py").innerHTML+="<option>"+Object.keys(pys).sort().reverse().join("</option><option>")+"</option>";
+var sts={};DATA.projects.forEach(function(p){if(p.status)sts[p.status]=1});
+el("ps").innerHTML+="<option>"+Object.keys(sts).sort().join("</option><option>")+"</option>";
+el("foot").innerHTML='<span>构建 '+DATA.built+' · 数据截至 2026-11-19 · 数据来源：案例库 / 项目库 HTML · 原件只读提供</span><span class="foot-links"><a href="export/cases.csv">导出全部案例</a><a href="export/projects.csv">导出全部项目</a><a href="export/todo.csv">待补采清单</a><a href="#" onclick="window.print();return false">打印</a></span>';
+el("about").innerHTML="<h2 style=\"margin-top:0\">这是什么</h2><p>本页把三个<strong>独立</strong>的资料库放到同一个入口：<b>报道全库</b>（632 条，apec.org 等来源的全景语料）、<b>精选案例库</b>（59 案 / 123 报道，按事件组织）、<b>项目库</b>（445 条 PDB 记录合并为 414 个项目实体，其中 44 条严格符合）。三者不合并、不混算，各自计数。</p><h2>原件怎么看</h2><p>每条记录旁边有「看原件」。点击后由本地服务直接把该记录的原始文件（PDF / HTML / 文档）发给浏览器——PDF 会在浏览器里直接打开，HTML 显示归档网页，Office 文档会下载。原件全部来自本机资料库，<b>没有复制、没有改动</b>。</p><h2>数据质量（数据截至 2026-11-19）</h2><ul><li><b>报道全库 632</b>：122 条无中文标题，已用英文原题回退（显示「［原文］…」）；15 条无年份/日期；5 组同题共多 6 条（多为跨年/跨来源同名，非重复记录）。</li><li><b>精选案例 123 报道</b>：24 条无日期、27 条无原文链接、<b>16 条完全没有可读原文</b>；<b>3 组共 6 条报道被两个案例共用</b>（已标「共用」，不删除）。待补采清单见页脚。</li><li><b>项目库 445 条记录 → 414 个项目实体</b>（完全同名口径 425；差 11 组是标点/大小写/断词差异）；157 条无效状态、294 条判读「证据不足」、323 条无青年原句。<b>严格符合 = 44</b>（已剔除 2 条「相关背景项目」）。</li><li><b>跨库</b>：全库 632 与精选 123 只有 75 条标题精确重合——两套来源范围不同，属设计如此，不是漏收。</li></ul><h2>说明</h2><ul><li>数据截止：精选库最新报道为 2026-11-19（R001，CGTN）；报道全库最新为 2026-10-27；项目库最新年份 2026。构建日期与数据截止日期不是一回事。</li><li>案例库：59 案来自 2026-11-30 版；报道带 R 编号（与编码表 R001–R123 对应）。</li><li>项目库：445 条记录合并为 414 个项目实体（完全同名口径 425）；「严格符合」= 有效状态 ∧ 青年原句非空 ∧ 科技关键词 ∧ 非「相关背景项目」，共 44 条。</li><li>本页只读；任何改动请回原库或编码表。</li><li>局域网内其他人访问：用主机的局域网地址（服务启动时会打印），同一网络直接打开即可。</li><li>成员名称：APEC 工作语言为英文，台北以 <b>Chinese Taipei</b> 名义参加；本页中文按大陆官方表述写作「中国台北」。</li><li>快捷键：<b>/</b> 聚焦搜索　<b>← →</b> 翻页（全库/项目）　<b>C</b> 紧凑模式　<b>Esc</b> 关闭详情；页脚可打印。</li></ul>";
+var tops={},tiers={},oyears={};DATA.corpus.items.forEach(function(c){if(c.top)tops[c.top]=1;if(c.tier)tiers[c.tier]=1;if(c.year)oyears[c.year]=1});
+el("ot").innerHTML+="<option>"+Object.keys(tops).sort().join("</option><option>")+"</option>";
+el("oy").innerHTML+="<option>"+Object.keys(oyears).sort().reverse().join("</option><option>")+"</option>";
+bind();vizDecorate();initCompact();initHeroGlow();readUrl();updateHeads();renderCases();renderCorpus();renderProjects();try{var _q2=new URLSearchParams(INIT_Q);if(_q2.get('noart')==='1'){var _a=document.querySelector('.hero-art');if(_a)_a.style.display='none'}if(_q2.get('noafter')==='1'){var _s=document.createElement('style');_s.textContent='header.hero:after{display:none!important}';document.head.appendChild(_s)}}catch(e){}
+var _vz=new URLSearchParams(INIT_Q).get('viz');if(_vz&&typeof vizBlock==='function')vizBlock(_vz);}
+function bind(){
+document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){S.tab=b.dataset.tab;document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.toggle("on",x===b)});["cases","corpus","projects","viz","about"].forEach(function(k){var n=el("tab-"+k);if(n)n.hidden=S.tab!==k})}});
+el("cq").oninput=function(){S.cq=this.value.trim();renderCases()};el("cy").onchange=function(){S.cy=this.value;renderCases()};el("cc").onchange=function(){S.cc=this.value;renderCases()};el("cg").onchange=function(){S.cg=this.value;renderCases()};
+el("pq").oninput=function(){S.pq=this.value.trim();S.page=1;renderProjects()};el("pt").onchange=function(){S.pt=this.value;S.page=1;renderProjects()};el("py").onchange=function(){S.py=this.value;S.page=1;renderProjects()};el("ps").onchange=function(){S.ps=this.value;S.page=1;renderProjects()};
+el("oexport").onclick=function(){exportWithToast("corpus")};
+el("oq").oninput=function(){OC.q=this.value.trim();OC.page=1;renderCorpus()};el("ot").onchange=function(){OC.t=this.value;OC.page=1;renderCorpus()};el("otier").onchange=function(){OC.tier=this.value;OC.page=1;renderCorpus()};el("oy").onchange=function(){OC.y=this.value;OC.page=1;renderCorpus()};
+el("pdedup").onclick=function(){PD.dedup=!PD.dedup;this.classList.toggle("on",PD.dedup);S.page=1;renderProjects()};
+el("pstrict").onclick=function(){S.strict=!S.strict;this.classList.toggle("on",S.strict);S.page=1;renderProjects()};
+el("cexport").onclick=function(){exportWithToast("cases")};
+el("pexport").onclick=function(){exportWithToast("projects")};
+el("dclose").onclick=function(){closeDrawer()};
+}
+function caseMatch(c){
+if(S.cy&&String(c.year)!==S.cy)return false;if(S.cc&&c.cat!==S.cc)return false;
+if(S.cg&&!c.reports.some(function(r){return r.grade===S.cg}))return false;
+if(!S.cq)return true;var q=S.cq.toLowerCase();
+var hay=[c.title,c.cat,c.category,c.note,JSON.stringify(c.people||[])].concat(c.reports.map(function(r){return r.title+" "+r.publisher})).join(" ").toLowerCase();
+return hay.indexOf(q)>=0}
+function renderCases(){var arr=applySort("cases",DATA.cases.filter(caseMatch));if(!arr.length){el("clist").innerHTML="<div class=\"empty\">没有符合条件的结果，试试放宽筛选</div>"}
+el("cinfo").innerHTML=(arr.length===DATA.cases.length?"共 <b>"+arr.length+"</b> 个案例":"筛出 <b>"+arr.length+"</b> / "+DATA.cases.length+" 个案例");liveMsg("案例："+arr.length+" 个");
+syncUrl();el("clist").innerHTML=arr.map(function(c){
+var badge=c.status==="核心"?"b-core":"b-ext";
+return "<div class=\"row\" onclick=\"openCase("+c.id+")\"><div class=\"y\">"+esc(c.year||"")+"</div><div class=\"t\">"+esc(c.title)+"</div><div class=\"s\">"+esc(c.cat||"")+"</div><div class=\"g\"><span class=\"badge "+badge+"\">"+esc(c.status)+"</span> "+c.reports.length+" 报道</div></div>"}).join("")}
+function toggleRep(gi){var el=document.getElementById('rap-'+gi);if(!el)return;var b=el.querySelector('.rabody');var open=el.classList.toggle('open');if(b)b.hidden=!open}
+function toggleAllReps(on){var b=document.querySelectorAll('#dbody .rabody');for(var i=0;i<b.length;i++){b[i].hidden=!on;var p=b[i].parentNode;if(p&&p.classList)p.classList.toggle('open',!!on)}}
+function openCase(id){var c=DATA.cases.filter(function(x){return x.id===id})[0];if(!c)return;
+el("dtitle").textContent=c.title;var h="";
+h+="<dl><dt>案例ID</dt><dd>"+c.id+"</dd><dt>年份</dt><dd>"+esc(c.year)+"</dd><dt>状态</dt><dd>"+esc(c.status)+"</dd><dt>机制</dt><dd>"+esc(c.cat)+" · "+esc(c.category)+"</dd><dt>说明</dt><dd>"+esc(c.note||"—")+"</dd></dl>";
+if(c.people&&c.people.length)h+="<h3>人物</h3>"+c.people.map(function(x){return "<div style=\"font-size:12.5px\">"+esc(x[0])+" — "+esc(x[1])+"</div>"}).join("");
+h+='<div class="ra-tools"><span>报道（'+c.reports.length+'）· 点标题展开正文</span><button class="btn ghost" onclick="toggleAllReps(1)">展开全部</button><button class="btn ghost" onclick="toggleAllReps(0)">收起</button></div>';
+h+=c.reports.map(function(r){
+  var gi=r.gi, hasText=!!(r.text&&r.text.length);
+  var isIdx=(r.kind==="xlsx"||r.kind==="none");
+  var bt=(r.exists&&!isIdx)?'<button class="btn" onclick="event.stopPropagation();openFile(\'c\','+gi+')">看原件</button>':(r.exists?'<button class="btn ghost" onclick="event.stopPropagation();openFile(\'c\','+gi+')">索引表</button>':'<span class="muted">无原件</span>');
+  var ul=r.url?'<a href="'+esc(r.url)+'" target="_blank" onclick="event.stopPropagation()">原文</a>':'';
+  if(!r.readable)ul+=' <span class="muted">无可读原文</span>';
+  if(r.shared)ul+=' <span class="badge b-strict">共用</span>';
+  var kl=r.kind==="pdf"?"PDF":r.kind==="html"?"网页归档":r.kind==="xlsx"?"汇总表行":r.kind==="doc"?"Word 文档":r.kind==="image"?"图片":(r.kind||"");
+  var meta=esc(r.publisher||"")+" · "+esc(r.date||"日期不详")+" · "+esc(kl)+(hasText?" · 正文 "+r.chars+" 字":"");
+  var body;
+  if(hasText){
+    body='<div class="rabody" hidden><div class="ratext">'+esc(r.text)+'</div><div class="rafoot"><span>'+(r.textTrunc?"原文较长，此处为前 5000 字（共 "+r.chars+" 字）":"共 "+r.chars+" 字")+' · 自动提取，可能有少量导航或乱序，引用以原件为准</span><span>'+bt+" "+ul+'</span></div></div>';
+  }else{
+    if(r.indexInfo){
+      var ix=r.indexInfo;
+      body='<div class="rabody" hidden><div class="ridx">'
+        +'<div>来源</div><div>'+esc(ix.pub||ix.src||"—")+'</div>'
+        +'<div>日期</div><div>'+esc(ix.date||"—")+'</div>'
+        +'<div>地点</div><div>'+esc(ix.place||"—")+'</div>'
+        +'<div>主题</div><div>'+esc(ix.topic||"—")+'</div>'
+        +(ix.words?'<div>原文字数</div><div>约 '+esc(ix.words)+' 字</div>':'')
+        +'</div><div class="rifoot">原件是汇总表里的一行，只有索引信息、没有正文；原文可循来源补采。</div>'
+        +'<div class="rafoot"><span></span><span>'+bt+" "+ul+'</span></div></div>';
+    }else{
+      body='<div class="rabody" hidden><div class="ratext empty">'+(r.textStatus==='scanned'?'原件是扫描件（图片型 PDF），无法自动提取文字；请点「看原件」阅读。':(r.textStatus==='stub'?'原件只有标题与出处（Word 短文档），没有正文文本；请点「看原件」。':'本条没有可读正文文本'+(r.exists?'，可查看原件。':'（原件缺失）。')))+'</div>'
+        +'<div class="rafoot"><span></span><span>'+bt+" "+ul+'</span></div></div>';
+    }
+  }
+  return '<div class="rap'+(hasText?"":" notext")+'" id="rap-'+gi+'"><div class="rah" onclick="toggleRep('+gi+')"><span class="rid">'+esc(r.r||"—")+'</span><div class="ramain"><div class="rat">'+esc(r.title)+'</div><div class="rameta">'+meta+'</div></div><span class="chev">▾</span></div>'+body+'</div>';
+}).join("");
+el("dbody").innerHTML=h;el("drawer").classList.add("on");openDrawerA11y()}
+var PD={dedup:true};
+function projMatch(p){ if(PD.dedup&&!p.isRepNorm)return false;
+if(S.strict&&!p.strict44)return false;if(S.pt&&p.type!==S.pt)return false;if(S.py&&p.year!==S.py)return false;if(S.ps&&p.status!==S.ps)return false;
+if(!S.pq)return true;var q=S.pq.toLowerCase();return (p.title+" "+p.theme.join(" ")+" "+p.quote).toLowerCase().indexOf(q)>=0}
+function renderProjects(){var arr=applySort("projects",DATA.projects.filter(projMatch));var total=arr.length;if(!total){el("plist").innerHTML="<div class=\"empty\">没有符合条件的结果，试试放宽筛选</div>"}var pages=Math.max(1,Math.ceil(total/S.size));if(S.page>pages)S.page=pages;
+var part=arr.slice((S.page-1)*S.size,S.page*S.size);
+el("pinfo").innerHTML="<b>"+total+"</b> "+(PD.dedup?"个项目实体（由 445 条记录合并）":"条记录")+(S.strict?" · 仅严格符合 44":"")+"　同名口径 "+DATA.projStats.entityExact;liveMsg("项目："+total+" 个");
+syncUrl();el("plist").innerHTML=part.map(function(p){var st=p.strict44?"<span class=\"badge b-strict\">严格</span>":"";if(!p.valid)st+=" <span class=\"badge\" style=\"background:#F3F4F6;color:#7A8794;border-color:#E3E8EC\">无效</span>";
+return "<div class=\"row\" style=\"grid-template-columns:56px 1fr 160px 92px\" onclick=\"openProj("+p.i+")\"><div class=\"y\">"+esc(p.year)+"</div><div class=\"t\">"+esc(p.title)+"</div><div class=\"s\">"+(p.theme.length?esc(p.theme.slice(0,2).join("、"))+(p.theme.length>2?" +"+(p.theme.length-2):""):"<span class=\"muted\">—</span>")+"</div><div class=\"g\">"+st+" <span class=\"muted\">"+esc(p.type.replace("项目资料","资料").replace("相关背景项目","背景"))+"</span></div></div>"}).join("");
+var h="";function mk(t,pg,dis,on){return "<button "+(dis?"disabled":"")+" class=\""+(on?"on":"")+"\" onclick=\"S.page="+pg+";renderProjects()\">"+t+"</button>"}
+h+=mk("上一页",Math.max(1,S.page-1),S.page===1);for(var i=Math.max(1,S.page-2);i<=Math.min(pages,S.page+2);i++)h+=mk(String(i),i,false,i===S.page);h+=mk("下一页",Math.min(pages,S.page+1),S.page===pages);h+="<span class=\"muted\">第 "+S.page+" / "+pages+" 页</span>";
+el("ppg").innerHTML=h}
+function openProj(i){var p=DATA.projects[i];if(!p)return;
+el("dtitle").textContent=p.title;var h="";
+h+="<dl><dt>年份</dt><dd>"+esc(p.year)+"</dd><dt>官方状态</dt><dd>"+esc(p.statusDisp)+"</dd><dt>类型</dt><dd>"+esc(p.type)+"</dd><dt>关联机制</dt><dd>"+esc(p.mech)+"</dd><dt>主题</dt><dd>"+p.theme.map(function(t){return "<span class=\"chip\" style=\"cursor:default\">"+esc(t)+"</span>"}).join(" ")+"</dd><dt>PDB</dt><dd>"+(p.url?"<a href=\""+esc(p.url)+"\" target=\"_blank\">"+esc(p.pdb||"打开")+"</a>":"—")+"</dd></dl>";
+h+="<h3>判读</h3><div style=\"font-size:13px\">"+esc(p.judge)+"</div>";
+if(p.quote)h+="<h3>青年原句</h3><div style=\"font-size:13px;background:#F7FAFB;border-left:3px solid #9EC3C9;padding:8px 10px\">"+esc(p.quote)+"</div>";
+if(p.excerpt)h+="<h3>正文摘录</h3><div style=\"font-size:12.5px;color:#4A6B78\">"+esc(p.excerpt.slice(0,1200))+"</div>";
+h+="<h3>原件</h3><div>"+(p.hasLocal?"<button class=\"btn\" onclick=\"openFile(\"p\","+p.i+")\">看原件 PDF</button>":"<span class=\"muted\">无本地原件</span>")+" <span class=\"muted\">"+esc(p.loc?("压缩包成员："+p.loc):"")+"</span></div>";
+el("dbody").innerHTML=h;el("drawer").classList.add("on");openDrawerA11y()}
+function q(s){return "\""+String(s==null?"":s).replace(/"/g,"\"\"")+"\""}
+function csvCases(arr){var head=["案例ID","案例标题","年份","状态","机制","类别","报道R编号","报道标题","发布者","日期","等级","原件类型","原件路径","原文链接"];var lines=[head.map(q).join(",")];arr.forEach(function(c){c.reports.forEach(function(r){lines.push([c.id,c.title,c.year,c.status,c.cat,c.category,r.r,r.title,r.publisher,r.date,r.grade,r.kind,r.filePath||"",r.url||""].map(q).join(","))})});return lines.join("\r\n")}
+function csvProjects(arr){var head=["序号","年份","项目名称","官方状态","类型","主题","PDB编号","严格符合","关联机制","判读","青年原句","正文摘录","原文链接","本地文件"];var lines=[head.map(q).join(",")];arr.forEach(function(p){lines.push([p.i+1,p.year,p.title,p.status,p.type,p.theme.join("、"),p.pdb,p.strict?"是":"否",p.mech,p.judge,p.quote,p.excerpt,p.url,p.local||""].map(q).join(","))});return lines.join("\r\n")}
+function downloadCsv(name,text){var blob=new Blob(["\ufeff"+text],{type:"text/csv;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function csvCorpus(arr){var head=["序号","案例ID","标题","原文标题","日期","年份","专题","文档类型","相关性","体裁","新闻框架","来源","主题词","科技领域","青年角色","原文链接"];var lines=[head.map(q).join(",")];arr.forEach(function(c){lines.push([c.i+1,c.id,c.title,c.title_orig,c.date,c.year,c.top,c.doc_type,c.tier,c.genre,c.frame,c.publisher,(c.theme||[]).join("、"),(c.tech||[]).join("、"),(c.youth||[]).join("、"),c.url].map(q).join(","))});return lines.join("\r\n")}
+window.__csvCorpus=function(){return csvCorpus(DATA.corpus.items.filter(corpusMatch))};
+window.__csvCases=function(){return csvCases(DATA.cases.filter(caseMatch))};
+window.__csvProjects=function(){return csvProjects(DATA.projects.filter(projMatch))};
+
+var OC={q:"",t:"",tier:"",y:"",page:1,size:40};
+function corpusMatch(c){
+  if(OC.t&&c.top!==OC.t)return false;if(OC.tier&&c.tier!==OC.tier)return false;if(OC.y&&c.year!==OC.y)return false;
+  if(!OC.q)return true;var q=OC.q.toLowerCase();
+  return (c.title+" "+c.title_orig+" "+c.id+" "+c.top+" "+c.publisher+" "+(c.theme||[]).join(" ")+" "+(c.tech||[]).join(" ")+(c.youth||[]).join(" ")).toLowerCase().indexOf(q)>=0
+}
+function renderCorpus(){
+  var arr=applySort("corpus",DATA.corpus.items.filter(corpusMatch));if(!arr.length){el("olist").innerHTML="<div class=\"empty\">没有符合条件的结果，试试放宽筛选</div>"}var pages=Math.max(1,Math.ceil(arr.length/OC.size));if(OC.page>pages)OC.page=pages;
+  var part=arr.slice((OC.page-1)*OC.size,OC.page*OC.size);
+  el("oinfo").innerHTML=(arr.length===DATA.corpus.n?"共 <b>"+arr.length+"</b> 条报道":"筛出 <b>"+arr.length+"</b> / "+DATA.corpus.n+" 条报道");liveMsg("报道："+arr.length+" 条");
+  syncUrl();el("olist").innerHTML=part.map(function(c){return "<div class=\"row\" style=\"grid-template-columns:86px 1fr 190px 76px\" onclick=\"openCorpus("+c.i+")\"><div class=\"y\">"+esc(c.date||c.year||"")+"</div><div class=\"t\">"+esc(c.title)+"</div><div class=\"s\">"+esc(c.top)+"</div><div class=\"g\">"+esc(c.tier)+"</div></div>"}).join("");
+  var h="";function mk(t,pg,dis,on){return "<button "+(dis?"disabled":"")+" class=\""+(on?"on":"")+"\" onclick=\"OC.page="+pg+";renderCorpus()\">"+t+"</button>"}
+  h+=mk("上一页",Math.max(1,OC.page-1),OC.page===1);for(var i=Math.max(1,OC.page-2);i<=Math.min(pages,OC.page+2);i++)h+=mk(String(i),i,false,i===OC.page);h+=mk("下一页",Math.min(pages,OC.page+1),OC.page===pages);h+="<span class=\"muted\">第 "+OC.page+" / "+pages+" 页</span>";
+  el("opg").innerHTML=h
+}
+function openCorpus(i){var c=DATA.corpus.items[i];if(!c)return;
+  el("dtitle").textContent=c.title;var h="";
+  h+="<dl><dt>案例ID</dt><dd>"+esc(c.id)+"</dd><dt>日期</dt><dd>"+esc(c.date||c.year)+"</dd><dt>专题</dt><dd>"+esc(c.top)+"</dd><dt>文档类型</dt><dd>"+esc(c.doc_type)+"</dd><dt>相关性</dt><dd>"+esc(c.tier)+"</dd><dt>来源</dt><dd>"+esc(c.publisher)+" · "+esc(c.media)+"</dd></dl>";
+  if(c.title_orig)h+="<h3>原文标题</h3><div style=\"font-size:13px\">"+esc(c.title_orig)+"</div>";
+  if(c.theme&&c.theme.length)h+="<h3>主题词</h3>"+c.theme.map(function(t){return "<span class=\"chip\" style=\"cursor:default\">"+esc(t)+"</span>"}).join(" ");
+  h+="<h3>出处</h3><div>"+(c.url?"<a href=\""+esc(c.url)+"\" target=\"_blank\">打开原文</a>":"<span class=\"muted\">无原文链接</span>")+"</div>";
+  h+="<div class=\"note\" style=\"margin-top:14px\">本条属于「报道全库（632）」；它与「精选案例 59」是两套独立口径，不能相加。原件与证据见精选案例库或项目库。</div>";
+  el("dbody").innerHTML=h;el("drawer").classList.add("on");openDrawerA11y()
+}
+function syncUrl(){try{var u=new URLSearchParams();u.set("tab",S.tab);
+if(S.tab==="corpus"){if(SORT.corpus){u.set("sort",SORT.corpus.k);u.set("dir",SORT.corpus.d)}if(OC.q)u.set("q",OC.q);if(OC.t)u.set("t",OC.t);if(OC.tier)u.set("tier",OC.tier);if(OC.y)u.set("y",OC.y);if(OC.page>1)u.set("page",OC.page)}
+else if(S.tab==="cases"){if(SORT.cases){u.set("sort",SORT.cases.k);u.set("dir",SORT.cases.d)}if(S.cq)u.set("q",S.cq);if(S.cy)u.set("cy",S.cy);if(S.cc)u.set("cc",S.cc);if(S.cg)u.set("cg",S.cg)}
+else if(S.tab==="projects"){if(SORT.projects){u.set("sort",SORT.projects.k);u.set("dir",SORT.projects.d)}if(S.pq)u.set("q",S.pq);if(S.pt)u.set("pt",S.pt);if(S.py)u.set("py",S.py);if(S.ps)u.set("ps",S.ps);if(S.strict)u.set("strict","1");if(!PD.dedup)u.set("all","1");if(S.page>1)u.set("page",S.page)}
+history.replaceState(null,"",location.pathname+"?"+u.toString())}catch(e){}}
+function readUrl(){try{var u=new URLSearchParams(location.search);var qt=u.get("tab")||S.tab;S.tab=qt;
+var _sk=u.get("sort"),_sd=u.get("dir");if(_sk)SORT[qt]={k:_sk,d:_sd||"desc"};
+if(qt==="corpus"){OC.q=u.get("q")||"";OC.t=u.get("t")||"";OC.tier=u.get("tier")||"";OC.y=u.get("y")||"";OC.page=Math.max(1,parseInt(u.get("page")||"1",10)||1);if(el("oq"))el("oq").value=OC.q;if(el("ot"))el("ot").value=OC.t;if(el("otier"))el("otier").value=OC.tier;if(el("oy"))el("oy").value=OC.y}
+else if(qt==="cases"){S.cq=u.get("q")||"";S.cy=u.get("cy")||"";S.cc=u.get("cc")||"";S.cg=u.get("cg")||"";if(el("cq"))el("cq").value=S.cq;if(el("cy"))el("cy").value=S.cy;if(el("cc"))el("cc").value=S.cc;if(el("cg"))el("cg").value=S.cg}
+else if(qt==="projects"){S.pq=u.get("q")||"";S.pt=u.get("pt")||"";S.py=u.get("py")||"";S.ps=u.get("ps")||"";S.strict=u.get("strict")==="1";PD.dedup=u.get("all")!=="1";S.page=Math.max(1,parseInt(u.get("page")||"1",10)||1);if(el("pq"))el("pq").value=S.pq;if(el("pt"))el("pt").value=S.pt;if(el("py"))el("py").value=S.py;if(el("ps"))el("ps").value=S.ps;if(el("pstrict"))el("pstrict").classList.toggle("on",S.strict);if(el("pdedup"))el("pdedup").classList.toggle("on",PD.dedup)}
+}catch(e){}}
+function initHeroGlow(){
+  var svg=document.querySelector('.hero-art svg');if(!svg)return;
+  
+  var paths=[].slice.call(svg.querySelectorAll('.fl'));
+    var hero=document.querySelector('header.hero');
+    var nodes=[].slice.call(svg.querySelectorAll('.hero-art circle.n, svg circle.n'));
+  if(!paths.length&&!nodes.length)return;
+  var samples=paths.map(function(p){
+    var L=0;try{L=p.getTotalLength()}catch(e){}
+    if(!L){var b=p.getBBox();return [{x:b.x+b.width/2,y:b.y+b.height/2}]}
+    var pts=[];for(var i=0;i<=10;i++){var pt=p.getPointAtLength(L*i/10);pts.push({x:pt.x,y:pt.y})}return pts;
+  });
+  var npts=nodes.map(function(c){return {x:+c.getAttribute('cx'),y:+c.getAttribute('cy')}});
+  var pt=svg.createSVGPoint(),raf=null,R=130;
+  function apply(e){
+    var m=svg.getScreenCTM();if(!m)return;
+    pt.x=e.clientX;pt.y=e.clientY;
+    var loc=pt.matrixTransform(m.inverse());
+    var near=[];
+    paths.forEach(function(p,i){
+      var d=1e9;for(var k=0;k<samples[i].length;k++){var s=samples[i][k];var dx=s.x-loc.x,dy=s.y-loc.y;var dd=dx*dx+dy*dy;if(dd<d)d=dd}
+      d=Math.sqrt(d);
+      if(d<R)near.push({i:i,d:d});
+    });
+    near.sort(function(x,y){return x.d-y.d});
+    var keep={};near.slice(0,5).forEach(function(o){keep[o.i]=o.d});
+    paths.forEach(function(p,i){
+      if(keep[i]!==undefined){
+        var d=keep[i];
+        p.classList.add('hot');
+        p.style.setProperty('stroke','#EAFDFF','important');
+        p.style.setProperty('stroke-opacity','1','important');
+        p.style.setProperty('stroke-width',(2.6-0.6*(d/R)).toFixed(2),'important');
+        p.style.setProperty('filter','drop-shadow(0 0 13px rgba(127,216,230,1)) drop-shadow(0 0 4px rgba(255,255,255,.9))','important');
+      } else {
+        p.classList.remove('hot');
+        p.style.removeProperty('stroke');p.style.removeProperty('stroke-opacity');
+        p.style.removeProperty('stroke-width');p.style.removeProperty('filter');
+      }
+    });
+    nodes.forEach(function(c,i){
+      var dx=npts[i].x-loc.x,dy=npts[i].y-loc.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<R*0.6){c.classList.add('hot')}else{c.classList.remove('hot')}
+    });
+  }
+  function onMove(e){apply(e)}
+  function onLeave(){paths.forEach(function(p){p.classList.remove('hot');p.style.strokeOpacity=''});nodes.forEach(function(c){c.classList.remove('hot')})}
+  document.querySelector('header.hero').addEventListener('pointermove',onMove,{passive:true});
+  document.querySelector('header.hero').addEventListener('pointerleave',onLeave,{passive:true});
+  window.addEventListener('blur',onLeave);
+}
+var ECON_AL={AUS:['澳大利亚','澳洲','Australia'],BRN:['文莱','Brunei'],CAN:['加拿大','Canada'],CHL:['智利','Chile'],CHN:['中国','China','中方','中华人民共和国'],HKG:['中国香港','香港','Hong Kong'],IDN:['印度尼西亚','印尼','Indonesia'],JPN:['日本','Japan'],KOR:['韩国','Korea'],MYS:['马来西亚','Malaysia'],MEX:['墨西哥','Mexico'],NZL:['新西兰','New Zealand'],PNG:['巴布亚新几内亚','Papua New Guinea'],PER:['秘鲁','Peru'],PHL:['菲律宾','Philippines'],RUS:['俄罗斯','Russia'],SGP:['新加坡','Singapore'],TPE:['中国台北','Chinese Taipei','台北'],THA:['泰国','Thailand'],USA:['美国','United States','U.S.','USA','America','美方'],VNM:['越南','Vietnam']};
+var ECON_CN={AUS:'澳大利亚',BRN:'文莱',CAN:'加拿大',CHL:'智利',CHN:'中国',HKG:'中国香港',IDN:'印度尼西亚',JPN:'日本',KOR:'韩国',MYS:'马来西亚',MEX:'墨西哥',NZL:'新西兰',PNG:'巴布亚新几内亚',PER:'秘鲁',PHL:'菲律宾',RUS:'俄罗斯',SGP:'新加坡',TPE:'中国台北',THA:'泰国',USA:'美国',VNM:'越南'};
+var TLD={'.ph':'PHL','.cn':'CHN','.hk':'HKG','.tw':'TPE','.jp':'JPN','.kr':'KOR','.sg':'SGP','.my':'MYS','.id':'IDN','.th':'THA','.vn':'VNM','.au':'AUS','.nz':'NZL','.pe':'PER','.cl':'CHL','.mx':'MEX','.ca':'CAN','.us':'USA','.ru':'RUS','.pg':'PNG','.bn':'BRN','.gov':'USA'};
+function hostEcon(u){try{var host=new URL(u).hostname.toLowerCase();for(var t in TLD){if(host.slice(-t.length)===t)return TLD[t]}}catch(e){}return null}
+function buildEconStats(){
+  window.ECON_COUNT={};window.ECON_THEMES={};window.ECON_CASES={};
+  function bump(store,code,th){store[code]=(store[code]||0)+1;if(th){var t=window.ECON_THEMES[code]||(window.ECON_THEMES[code]={});th.forEach(function(x){t[x]=(t[x]||0)+1})}}
+  DATA.corpus.items.forEach(function(c){
+    var hay=(String(c.title||'')+' '+String(c.title_orig||'')+' '+(c.theme||[]).join(' ')+' '+String(c.publisher||'')+' '+String(c.top||'')).toLowerCase();
+    var he=hostEcon(c.url);
+    for(var code in ECON_AL){
+      var hit=ECON_AL[code].some(function(a){return hay.indexOf(a.toLowerCase())>=0})||he===code;
+      if(hit)bump(window.ECON_COUNT,code,(c.theme||[]).slice(0,4));
+    }
+  });
+  DATA.cases.forEach(function(cs){cs.reports.forEach(function(r){
+    var hay=(String(r.title||'')+' '+String(r.publisher||'')).toLowerCase();
+    var he=hostEcon(r.url);
+    for(var code in ECON_AL){
+      if(ECON_AL[code].some(function(a){return hay.indexOf(a.toLowerCase())>=0})||he===code)window.ECON_CASES[code]=(window.ECON_CASES[code]||0)+1;
+    }
+  })});
+  var out={};for(var k in window.ECON_THEMES){out[k]=Object.keys(window.ECON_THEMES[k]).sort(function(a,b){return window.ECON_THEMES[k][b]-window.ECON_THEMES[k][a]}).slice(0,3)}
+  window.ECON_TOP=out;
+}
+function initEconInteract(){
+  var art=document.querySelector('.hero-art'),svg=art&&art.querySelector('svg'),hero=document.querySelector('header.hero');
+  if(!svg||!hero)return;
+  var groups=[].slice.call(svg.querySelectorAll('.econ')),arcs=[].slice.call(svg.querySelectorAll('.fl'));
+  var card=document.createElement('div');card.className='econ-card';hero.appendChild(card);
+  function clear(){art.classList.remove('lock');arcs.forEach(function(a){a.classList.remove('lit')});groups.forEach(function(g){g.classList.remove('sel')});card.classList.remove('on')}
+  function pick(code,g){
+    clear();art.classList.add('lock');g.classList.add('sel');
+    arcs.forEach(function(a){if(a.getAttribute('data-a')===code||a.getAttribute('data-b')===code)a.classList.add('lit')});
+    var nm=g.getAttribute('data-name')||ECON_CN[code]||code,cnt=(window.ECON_COUNT||{})[code]||0,th=((window.ECON_TOP||{})[code]||[]).join('、');
+    var cn=(window.ECON_CASES||{})[code]||0;
+    card.innerHTML='<b>'+nm+' <span class="code">'+code+'</span></b>'
+      +'<div class="cnt">报道全库提及 <b>'+cnt+'</b> 条 · 精选 <b>'+cn+'</b> 篇</div>'
+      +(th?'<div class="th">主题：'+th+'</div>':'')
+      +'<div class="note">按标题/主题/来源关键词统计，非人工国别标注</div>'
+      +'<button onclick="econGo(\''+code+'\')">在报道全库中查看</button>';
+    card.classList.add('on');
+  }
+  groups.forEach(function(g){g.addEventListener('click',function(e){e.stopPropagation();pick(g.getAttribute('data-e'),g)})});
+  hero.addEventListener('click',function(e){if(!e.target.closest('.econ')&&!e.target.closest('.econ-card'))clear()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')clear()});
+  var ec=new URLSearchParams(INIT_Q).get('econ');
+  if(ec){var g=svg.querySelector('.econ[data-e="'+ec+'"]');if(g)pick(ec,g)}
+}
+function econGo(code){
+  var a=ECON_CN[code]||code;
+  var btn=document.querySelector('nav.tabs button[data-tab="corpus"]');if(btn)btn.click();
+  OC.q=a;OC.t='';OC.tier='';OC.y='';OC.page=1;
+  if(el('oq'))el('oq').value=a;if(el('ot'))el('ot').value='';if(el('otier'))el('otier').value='';if(el('oy'))el('oy').value='';
+  renderCorpus();try{window.scrollTo({top:0,behavior:'smooth'})}catch(e){window.scrollTo(0,0)}
+}
+function vizBlock(n){var bs=document.querySelectorAll(".viz-block");for(var i=0;i<bs.length;i++)bs[i].classList.toggle("on",bs[i].getAttribute("data-block")===n);var t=document.querySelectorAll(".viz-tabs button");for(var j=0;j<t.length;j++)t[j].classList.toggle("on",t[j].getAttribute("data-block")===n);try{var top=document.getElementById("tab-viz").getBoundingClientRect().top+window.scrollY-60;window.scrollTo(0,Math.max(0,top))}catch(e){}}
+function vizExport(btn){try{var card=btn.closest(".viz-card");var svg=card.querySelector("svg");if(!svg)return;var clone=svg.cloneNode(true);var css=".vk{font:11px sans-serif;fill:#51617A}.vv{font:11px sans-serif;fill:#8491A6}.dn{font:24px sans-serif;font-weight:700;fill:#0D3545}.dl{font:10px sans-serif;fill:#8491A6}.hv{font:10px sans-serif;fill:#0D3545}.fk{font:12px sans-serif;fill:#12313F}.fv{font:12px sans-serif;fill:#2E6E7A}.vn{font:10.5px sans-serif;fill:#8491A6}.tk{font:10.5px sans-serif;fill:#0D3545}.tv{font:10px sans-serif;fill:#2E6E7A}";var st=document.createElementNS("http://www.w3.org/2000/svg","style");st.textContent=css;clone.insertBefore(st,clone.firstChild);clone.setAttribute("xmlns","http://www.w3.org/2000/svg");var svgStr=new XMLSerializer().serializeToString(clone);var blob=new Blob([svgStr],{type:"image/svg+xml;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=(card.querySelector(".viz-h b")?card.querySelector(".viz-h b").textContent:"chart")+".svg";a.click()}catch(e){}}
+function vizDecorate(){var cards=document.querySelectorAll("#tab-viz .viz-card");for(var i=0;i<cards.length;i++){if(cards[i].querySelector(".viz-dl"))continue;var b=document.createElement("button");b.className="viz-dl";b.textContent="下载 SVG";b.onclick=function(){vizExport(this)};cards[i].appendChild(b)}}
+function vizGo(kind,v){try{if(kind==="corpus-top"){document.querySelector("nav.tabs button[data-tab=\"corpus\"]").click();OC.t=v;OC.page=1;el("ot").value=v;renderCorpus();}else if(kind==="cases-cat"){document.querySelector("nav.tabs button[data-tab=\"cases\"]").click();S.cc=v;el("cc").value=v;renderCases();}}catch(e){}}
+var SORT={corpus:null,cases:null,projects:null};
+function sortVal(tab,p,k){
+ if(tab==="corpus"){ if(k==="date")return p.date||""; if(k==="title")return p.title||""; if(k==="top")return p.top||""; if(k==="tier")return ({核心:1,边缘:2,排除:3})[p.tier]||9; return ""; }
+ if(tab==="cases"){ if(k==="year")return Number(p.year)||0; if(k==="title")return p.title||""; if(k==="cat")return p.cat||""; if(k==="status")return p.status||""; return ""; }
+ if(tab==="projects"){ if(k==="year")return Number(p.year)||0; if(k==="title")return p.title||""; if(k==="theme")return (p.theme||[]).join("、"); if(k==="type")return p.type||""; return ""; }
+}
+function applySort(tab,arr){var s=SORT[tab];if(!s)return arr;var k=s.k,d=s.d;var out=arr.slice();out.sort(function(a,b){var va=sortVal(tab,a,k),vb=sortVal(tab,b,k);var r=0;if(typeof va==="number"&&typeof vb==="number")r=va-vb;else r=String(va).localeCompare(String(vb),"zh-Hans-CN");return d==="desc"?-r:r});return out}
+function setSort(tab,k){var s=SORT[tab];if(s&&s.k===k){s.d=s.d==="asc"?"desc":"asc"}else{SORT[tab]={k:k,d:(k==="title"||k==="top"||k==="cat"||k==="theme"||k==="type"||k==="status")?"asc":"desc"}}
+ updateHeads();if(tab==="corpus")renderCorpus();else if(tab==="cases")renderCases();else renderProjects()}
+function updateHeads(){document.querySelectorAll(".thead").forEach(function(hd){var tab=hd.getAttribute("data-tab"),s=SORT[tab];hd.querySelectorAll("button").forEach(function(b){var on=s&&s.k===b.getAttribute("data-k");b.classList.toggle("on",!!on);b.setAttribute("aria-sort",on?(s.d==="asc"?"ascending":"descending"):"none");b.textContent=b.textContent.replace(/[ ▲▼]+$/,"")+(on?(s.d==="asc"?" ▲":" ▼"):"")})})}
+var _t=null;
+function toast(msg,ms){var t=el("toast");if(!t){t=document.createElement("div");t.id="toast";document.body.appendChild(t)}t.textContent=msg;t.classList.add("on");clearTimeout(_t);_t=setTimeout(function(){t.classList.remove("on")},ms||1600)}
+function exportWithToast(kind){
+ var rows,btn=kind==="cases"?el("cexport"):(kind==="projects"?el("pexport"):el("oexport"));
+ var list=kind==="cases"?DATA.cases.filter(caseMatch):(kind==="projects"?DATA.projects.filter(projMatch):DATA.corpus.items.filter(corpusMatch));
+ rows=kind==="cases"?list.reduce(function(n,c){return n+(c.reports||[]).length},0):list.length;
+ if(!rows){toast("当前筛选没有可导出的记录");return}
+ toast("正在生成 CSV…（"+rows+" 行）",6000);if(btn)btn.disabled=true;
+ setTimeout(function(){
+  try{
+   var text=kind==="cases"?csvCases(list):(kind==="projects"?csvProjects(list):csvCorpus(list));
+   var name=kind==="cases"?"APEC_精选案例_当前筛选.csv":(kind==="projects"?"APEC_项目库_当前筛选.csv":"APEC_报道全库_当前筛选.csv");
+   downloadCsv(name,text);
+   toast("已导出 "+rows+" 行");
+  }catch(e){toast("导出失败："+e.message,3000)}
+  if(btn)btn.disabled=false;
+ },50);
+}
+function openFile(kind,i){var f=kind==="c"?DATA.files.caseFiles[i]:DATA.files.projFiles[i];var u=f&&f.url?f.url:"";if(!u){toast("该条没有本地原件",2600);return}window.open(u,"_blank")}
+function deepLink(){var u=new URLSearchParams(INIT_Q);var t=u.get('tab');if(t){var b=document.querySelector('nav.tabs button[data-tab="'+t+'"]');if(b)b.click()}var c=u.get('case');if(c){openCase(Number(c));if(u.get('expand')==='1')setTimeout(function(){toggleAllReps(1)},60)}var pj=u.get('proj');if(pj!==null&&pj!=='')openProj(Number(pj));if(u.get('compact')==='1')setCompact(true)}
+var lastFocus=null;
+function liveMsg(t){var l=el("live");if(l)l.textContent=t}
+function setCompact(on){document.body.classList.toggle("compact",!!on);try{localStorage.setItem("apec_compact",on?"1":"0")}catch(e){}var b=el("compactBtn");if(b){b.classList.toggle("on",!!on);b.setAttribute("aria-pressed",on?"true":"false")}}
+function openDrawerA11y(){lastFocus=document.activeElement;document.body.classList.add("detail-open");if(innerWidth<=760){try{window.scrollTo(0,0)}catch(e){}}var d=el("drawer");d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",el("dtitle").textContent||"详情");try{el("dclose").focus()}catch(e){}}
+function closeDrawer(){var d=el("drawer");document.body.classList.remove("detail-open");d.classList.remove("on");d.removeAttribute("aria-modal");try{if(lastFocus&&lastFocus.focus)lastFocus.focus()}catch(e){}}
+function trapTab(e){if(e.key!=="Tab")return;var d=el("drawer");var f=d.querySelectorAll("button,a[href],input,select,textarea");if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+document.addEventListener("keydown",function(e){
+ var tag=(e.target.tagName||"").toLowerCase();var typing=(tag==="input"||tag==="select"||tag==="textarea");
+ if(e.key==="Escape"){closeDrawer();return}
+ if(document.getElementById("drawer").classList.contains("on")){trapTab(e);return}
+ if(typing)return;
+ var tab=(typeof S!=="undefined"&&S.tab)||"corpus";
+ if(e.key==="/"){e.preventDefault();var id=tab==="cases"?"cq":(tab==="projects"?"pq":(tab==="corpus"?"oq":null));if(id&&el(id))el(id).focus();return}
+ if(e.key==="c"||e.key==="C"){setCompact(!document.body.classList.contains("compact"));return}
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft"){var d2=e.key==="ArrowRight"?1:-1;
+  if(tab==="corpus"&&typeof OC!=="undefined"){OC.page=Math.max(1,OC.page+d2);renderCorpus();}
+  else if(tab==="projects"&&typeof S!=="undefined"){S.page=Math.max(1,S.page+d2);renderProjects();}
+ }
+});
+function initCompact(){var v="0";try{v=localStorage.getItem("apec_compact")||"0"}catch(e){}setCompact(v==="1");var b=el("compactBtn");if(b)b.onclick=function(){setCompact(!document.body.classList.contains("compact"))}}
+load();
+window.addEventListener('load',function(){setTimeout(deepLink,300)});
+</script></body></html>
